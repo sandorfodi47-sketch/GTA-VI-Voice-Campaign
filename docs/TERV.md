@@ -20,7 +20,7 @@ Fejlesztés: **Codex** a fő fejlesztő, **Claude** az átnéző és a tervező.
 | Keret | Vite + React 18 + TypeScript |
 | Útvonalak | React Router |
 | Többnyelvűség | react-i18next, JSON-fordításfájlok (`/public/locales/<nyelv>.json`) |
-| Térkép | Leaflet + react-leaflet + leaflet.markercluster. Csempék: **OpenFreeMap** (ingyenes, kulcs nélküli, sötét stílus, `@maplibre/maplibre-gl-leaflet`-tel). A CARTO sötét csempéi 2026-ban már API-kulcsot kérnek, ezért azokat nem használjuk. Tartalék: OSM + CSS-sel sötétített réteg (a makett is ezt használja). |
+| Térkép | Leaflet + leaflet.markercluster. **Sanyi kérése: egyszerű, felirat nélküli alaptérkép**, nagyítva is: csak sötét szárazföld és halvány országhatárok (Natural Earth 1:50m, world-atlas TopoJSON, saját GeoJSON-réteg, csempeszolgáltató nélkül). Nincsenek városnevek, utak vagy domborzat. Ingyenes, kulcs nem kell. |
 | Grafikonok | Recharts |
 | Zászlók | flag-icons (SVG); a Windows nem rajzolja ki a zászló-emojikat |
 | Háttér | Supabase (Postgres + RLS + e-mailes OTP-bejelentkezés + Edge Function) |

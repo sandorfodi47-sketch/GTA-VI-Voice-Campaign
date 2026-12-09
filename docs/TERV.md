@@ -133,7 +133,7 @@ create table letter_signatures (
 
 Sanyi kérése: **egyetlen, letisztult, „A4-es lap” szerű oldal**, és a térkép a fő elem. Ezért nem külön menüpontos oldalakat építünk, hanem egy hosszú, görgethető lapot, horgonyokkal.
 
-1. **Üdvözlőképernyő (első látogatáskor):** jel, cím, a „Egy világ. Egy játék. Sok nyelv. Egy közös cél.” szlogen, Péntek üdvözlőszövege, és alatta a 10 nyelv gombja az adott nyelv saját nevével. A választás után minden szöveg ezen a nyelven jelenik meg; a nyelv később a fejlécben is váltható. Az aljára kerül a rajongói nyilatkozat.
+1. **Üdvözlőképernyő (első látogatáskor), Sanyi döntése:** fent a jel, alatta a 10 nyelv zászlója a nyelv saját nevével, alattuk a cím, a szlogen és Péntek üdvözlőszövege. Zászlóra kattintva a szöveg azonnal arra a nyelvre vált (alapból a böngésző nyelvén jelenik meg). A „Tovább <nyelven> →” gomb ezen a nyelven viszi tovább a teljes oldalt. Legalul a rajongói nyilatkozat, szintén a választott nyelven. Zászlók: flag-icons SVG; az angolnál a brit, a spanyolnál a spanyol, a portugálnál a brazil zászló.
 2. **Fejléc:** a kampány neve, a támogatók élő összesített száma, nyelvváltó, „Szavazok” gomb.
 3. **Világtérkép (fő elem):** nagyítható (legfeljebb Európa-szintig). Minden nagyításnál országonkénti buborékok látszanak számmal; kattintásra a felugró ablak megmutatja a városokat is („Barcelona 1 500”, „Madrid 2 500”). Szín = vezető kívánt nyelv; kattintásra nyelvi bontás jelenik meg. Nyelvszűrő is van.
 4. **Élő statisztika sáv:** összes támogató, országok száma, nyelvi rangsor, napi növekedés. 30 másodpercenként frissül.

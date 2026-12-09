@@ -1,4 +1,4 @@
-# Szinkronszínész-jelöltek – GTA VI kampány (belső anyag)
+# Szinkronszínészek nyelvenként – példák (nem ajánlás)
 
 Készült: 2026-12-09. Sanyi kérése: minden választható nyelvhez néhány ismert szinkronszínész, aki jó lehetne a GTA VI szinkronjába.
 

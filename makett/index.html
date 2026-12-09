@@ -181,8 +181,7 @@ button,.chip,.menu a{touch-action:manipulation}
 .pback{position:absolute;left:0;top:-2px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;width:42px;height:38px;font-size:18px;cursor:pointer}
 .pinner .wtext{margin:16px 0 14px}
 .pinner[dir=rtl] .wtext{text-align:right}
-#w_go{font-size:17px;padding:14px 34px;margin-top:8px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.4s}
-#w_go.show{opacity:1;transform:none;pointer-events:auto}
+#w_go{font-size:17px;padding:14px 34px;margin-top:8px}
 .w1{font-size:34px!important;margin:16px 0 4px!important}
 .pick{color:var(--muted);margin:0 0 4px}
 @media (max-width:720px){.pinner{padding:16px 16px max(24px,env(safe-area-inset-bottom))}.pinner h1,.w1{font-size:24px!important}}
@@ -402,14 +401,17 @@ function setLang(k){const t=WT[k]||WT.en,meta=ALL.find(a=>a[0]===k)||ALL[0];docu
  document.getElementById("pflag").src=`https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${meta[3]}.svg`;document.getElementById("pname").textContent=meta[1];
  document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k));
  pinner.dir=["ar","fa","he"].includes(k)?"rtl":"ltr";}
-function openPaper(k){setLang(k);goBtn.classList.remove("show");pinner.scrollTop=0;paper.classList.add("open");paper.setAttribute("aria-hidden","false");}
+function openPaper(k){setLang(k);goBtn.classList.remove("show");pinner.scrollTop=0;paper.classList.add("open");paper.setAttribute("aria-hidden","false");setTimeout(checkRead,500);}
 function closePaper(){paper.classList.remove("open");paper.setAttribute("aria-hidden","true");}
 // „Elolvastam, tovább” csak akkor jelenik meg, ha a lap alja (a szöveg vége) látszik
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&paper.classList.contains("open"))goBtn.classList.add("show");}),{root:pinner,threshold:1}).observe(document.getElementById("readEnd"));
+const readEnd=document.getElementById("readEnd");
+function checkRead(){const r=readEnd.getBoundingClientRect(),b=pinner.getBoundingClientRect();if(paper.classList.contains("open")&&r.top-b.top<=b.height+2)goBtn.classList.add("show");}
+pinner.addEventListener("scroll",checkRead,{passive:true});addEventListener("resize",checkRead);
 document.getElementById("pback").onclick=closePaper;
 paper.onclick=e=>{if(e.target===paper)closePaper();};
 document.querySelectorAll(".flags button").forEach(b=>b.onclick=()=>openPaper(b.dataset.l));
 goBtn.onclick=()=>{closePaper();openMain();};
+if(P.get("clk"))setTimeout(()=>document.querySelector(`.flags button[data-l="${P.get("clk")}"]`).click(),800);
 {const k0=P.get("lang")||(navigator.language||"en").slice(0,2);document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k0));if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
 
 step=+(P.get("step")||1);showStep();

@@ -168,6 +168,21 @@ button,.chip,.menu a{touch-action:manipulation}
  .flags button{min-width:58px}
  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
 }
+#paper{position:fixed;inset:0;z-index:2000;background:rgba(4,7,14,.55);display:flex;justify-content:center;align-items:flex-end;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+#paper.open{visibility:visible;opacity:1}
+.pinner{width:min(780px,100%);max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#16213a,#0f1728);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 30px max(28px,env(safe-area-inset-bottom));text-align:center;box-shadow:0 -20px 60px rgba(0,0,0,.6);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#paper.open .pinner{transform:none}
+.pinner h1{font-size:30px;line-height:1.15;margin:6px 0 4px}
+.ptop{display:flex;align-items:center;gap:10px;justify-content:center;position:relative;margin-bottom:6px}
+.ptop img{width:34px;height:25px;border-radius:4px}
+.ptop span{color:var(--muted);font-size:14px}
+.pback{position:absolute;left:0;top:-2px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;width:42px;height:38px;font-size:18px;cursor:pointer}
+.pinner .wtext{margin:16px 0 14px}
+#w_go{font-size:17px;padding:14px 34px;margin-top:8px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.4s}
+#w_go.show{opacity:1;transform:none;pointer-events:auto}
+.w1{font-size:34px!important;margin:16px 0 4px!important}
+.pick{color:var(--muted);margin:0 0 4px}
+@media (max-width:720px){.pinner{padding:16px 16px max(24px,env(safe-area-inset-bottom))}.pinner h1,.w1{font-size:24px!important}}
 </style>
 </head>
 <body>
@@ -176,15 +191,26 @@ button,.chip,.menu a{touch-action:manipulation}
 <div id="welcome">
  <div class="wbox">
   <div class="wlogo"><svg width="56" height="56" viewBox="0 0 34 34"><path d="M4 6h26a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H14l-7 6v-6H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#2ec4b6"/><circle cx="17" cy="15.5" r="6.5" fill="none" stroke="#0d1321" stroke-width="2"/><path d="M10.5 15.5h13M17 9c-2.5 3.5-2.5 9.5 0 13M17 9c2.5 3.5 2.5 9.5 0 13" stroke="#0d1321" stroke-width="1.6" fill="none"/></svg></div>
+  <h1 class="w1">GTA VI – Every Player Deserves a Voice</h1>
+  <p class="pick">Choose your language · Válaszd ki a nyelved</p>
   <div class="flags"><button data-l="en" title="English"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/gb.svg" alt=""><small>English</small></button><button data-l="es" title="Español"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/es.svg" alt=""><small>Español</small></button><button data-l="pt" title="Português (BR)"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/br.svg" alt=""><small>Português</small></button><button data-l="de" title="Deutsch"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/de.svg" alt=""><small>Deutsch</small></button><button data-l="fr" title="Français"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/fr.svg" alt=""><small>Français</small></button><button data-l="it" title="Italiano"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/it.svg" alt=""><small>Italiano</small></button><button data-l="pl" title="Polski"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/pl.svg" alt=""><small>Polski</small></button><button data-l="tr" title="Türkçe"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/tr.svg" alt=""><small>Türkçe</small></button><button data-l="ru" title="Русский"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/ru.svg" alt=""><small>Русский</small></button><button data-l="hu" title="Magyar"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/hu.svg" alt=""><small>Magyar</small></button></div>
   <button class="morebtn" id="moreLangs">+ További nyelvek ▾</button>
   <div class="flags extra" id="flagsExtra" hidden></div>
-  <p class="tnote" id="w_tn" hidden>Translation coming soon · a fordítás hamarosan elkészül</p>
+  <p class="disc" style="margin-top:26px">Fan-made · Independent community initiative · Not affiliated with Rockstar Games</p>
+ </div>
+</div>
+
+<!-- ===== 1/b. FELCSÚSZÓ LAP: az üdvözlőszöveg a kiválasztott nyelven ===== -->
+<div id="paper" aria-hidden="true">
+ <div class="pinner" id="pinner">
+  <div class="ptop"><button class="pback" id="pback">←</button><img id="pflag" alt=""><span id="pname"></span></div>
   <h1>GTA VI – Every Player Deserves a Voice</h1>
   <p class="slogan" id="w_s"></p>
+  <p class="tnote" id="w_tn" hidden>Translation coming soon · a fordítás hamarosan elkészül</p>
   <div class="wtext"><p><b id="w_1"></b></p><p id="w_2"></p><p id="w_3"></p><p id="w_4"></p><p><b id="w_5"></b></p></div>
-  <button class="btn" id="w_go" style="font-size:17px;padding:14px 34px"></button>
-  <p class="disc" id="w_d" style="margin-top:22px"></p>
+  <p class="disc" id="w_d"></p>
+  <div id="readEnd"></div>
+  <button class="btn" id="w_go"></button>
  </div>
 </div>
 
@@ -367,13 +393,23 @@ document.getElementById("uiLang").innerHTML=ALL.map(([c,n])=>`<option${c==="hu"?
 document.getElementById("mapLang").innerHTML="<option>Minden kívánt nyelv</option>"+byName.map(x=>`<option>${cap(x[2])}</option>`).join("");
 document.getElementById("dubOther").innerHTML="<option>Egyéb nyelv… (válassz a listából)</option>"+byName.map(x=>`<option>${cap(x[2])}</option>`).join("");
 document.getElementById("spokeOther").innerHTML="<option>+ További beszélt nyelv… (válassz a listából)</option>"+byName.map(x=>`<option>${cap(x[2])}</option>`).join("");
-function setLang(k){const t=WT[k]||WT.en;document.getElementById("w_tn").hidden=!!WT[k];document.documentElement.lang=k;["s","1","2","3","4","5"].forEach((id,i)=>document.getElementById("w_"+id).textContent=t[i+2]);
- document.getElementById("w_go").textContent=WT[k]?t[8]:"Continue →";document.getElementById("w_d").textContent=t[9];
+const READ={"hu": "Elolvastam, tovább →", "en": "I've read it, continue →", "es": "Lo he leído, continuar →", "pt": "Li, continuar →", "de": "Gelesen, weiter →", "fr": "J'ai lu, continuer →", "it": "Ho letto, continua →", "pl": "Przeczytałem, dalej →", "tr": "Okudum, devam →", "ru": "Прочитал(а), далее →"};
+const paper=document.getElementById("paper"),pinner=document.getElementById("pinner"),goBtn=document.getElementById("w_go");
+function setLang(k){const t=WT[k]||WT.en,meta=ALL.find(a=>a[0]===k)||ALL[0];document.getElementById("w_tn").hidden=!!WT[k];document.documentElement.lang=k;
+ ["s","1","2","3","4","5"].forEach((id,i)=>document.getElementById("w_"+id).textContent=t[i+2]);
+ goBtn.textContent=READ[k]||READ.en;document.getElementById("w_d").textContent=t[9];
+ document.getElementById("pflag").src=`https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${meta[3]}.svg`;document.getElementById("pname").textContent=meta[1];
  document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k));}
-document.querySelectorAll(".flags button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+function openPaper(k){setLang(k);goBtn.classList.remove("show");pinner.scrollTop=0;paper.classList.add("open");paper.setAttribute("aria-hidden","false");}
+function closePaper(){paper.classList.remove("open");paper.setAttribute("aria-hidden","true");}
+// „Elolvastam, tovább” csak akkor jelenik meg, ha a lap alja (a szöveg vége) látszik
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&paper.classList.contains("open"))goBtn.classList.add("show");}),{root:pinner,threshold:1}).observe(document.getElementById("readEnd"));
+document.getElementById("pback").onclick=closePaper;
+paper.onclick=e=>{if(e.target===paper)closePaper();};
+document.querySelectorAll(".flags button").forEach(b=>b.onclick=()=>openPaper(b.dataset.l));
 if(P.get("more"))document.getElementById("moreLangs").click();
-document.getElementById("w_go").onclick=openMain;
-setLang(P.get("lang")||(navigator.language||"en").slice(0,2));
+goBtn.onclick=()=>{closePaper();openMain();};
+{const k0=P.get("lang")||(navigator.language||"en").slice(0,2);document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k0));if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
 
 step=+(P.get("step")||1);showStep();
 if(P.get("s")==="main"){openMain();if(P.get("scroll"))setTimeout(()=>document.getElementById(P.get("scroll")).scrollIntoView(),10);}

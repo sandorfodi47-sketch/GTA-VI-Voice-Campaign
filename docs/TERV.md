@@ -20,7 +20,7 @@ Fejlesztés: **Codex** a fő fejlesztő, **Claude** az átnéző és a tervező.
 | Keret | Vite + React 18 + TypeScript |
 | Útvonalak | React Router |
 | Többnyelvűség | react-i18next, JSON-fordításfájlok (`/public/locales/<nyelv>.json`) |
-| Térkép | Leaflet + leaflet.markercluster. **Sanyi kérése: egyszerű, felirat nélküli alaptérkép**, nagyítva is: csak sötét szárazföld és halvány országhatárok (Natural Earth 1:50m, world-atlas TopoJSON, saját GeoJSON-réteg, csempeszolgáltató nélkül). Nincsenek városnevek, utak vagy domborzat. Ingyenes, kulcs nem kell. |
+| Térkép | Leaflet. **Sanyi döntése (12.09.):** feliratos, szürkére sötétített alaptérkép (ország- és nagyvárosnevek), a nagyítás legfeljebb Európa-szintig mehet (zoom 2–4), hogy ne jöjjenek elő utak, erdők és falvak. A buborékok mindig országonként jelennek meg; a városi számok a buborékra kattintva, a felugró ablakban látszanak. A makett az OSM-csempéket CSS-szűrővel sötétíti; élesben az OSM használati szabályzata miatt az OpenFreeMap feliratos stílusa kell (ingyenes, kulcs nélküli), ugyanilyen kinézetre hangolva. |
 | Grafikonok | Recharts |
 | Zászlók | flag-icons (SVG); a Windows nem rajzolja ki a zászló-emojikat |
 | Háttér | Supabase (Postgres + RLS + e-mailes OTP-bejelentkezés + Edge Function) |
@@ -135,7 +135,7 @@ Sanyi kérése: **egyetlen, letisztult, „A4-es lap” szerű oldal**, és a t�
 
 1. **Üdvözlőképernyő (első látogatáskor):** jel, cím, a „Egy világ. Egy játék. Sok nyelv. Egy közös cél.” szlogen, Péntek üdvözlőszövege, és alatta a 10 nyelv gombja az adott nyelv saját nevével. A választás után minden szöveg ezen a nyelven jelenik meg; a nyelv később a fejlécben is váltható. Az aljára kerül a rajongói nyilatkozat.
 2. **Fejléc:** a kampány neve, a támogatók élő összesített száma, nyelvváltó, „Szavazok” gomb.
-3. **Világtérkép (fő elem):** nagyítható, csoportosított jelölőkkel (marker clustering). Kicsinyítve országonkénti összesítő számok látszanak, nagyítva régiókra, majd városokra bomlanak („Barcelona 1 500”, „Madrid 2 500”). Szín = vezető kívánt nyelv; kattintásra nyelvi bontás jelenik meg. Nyelvszűrő is van.
+3. **Világtérkép (fő elem):** nagyítható (legfeljebb Európa-szintig). Minden nagyításnál országonkénti buborékok látszanak számmal; kattintásra a felugró ablak megmutatja a városokat is („Barcelona 1 500”, „Madrid 2 500”). Szín = vezető kívánt nyelv; kattintásra nyelvi bontás jelenik meg. Nyelvszűrő is van.
 4. **Élő statisztika sáv:** összes támogató, országok száma, nyelvi rangsor, napi növekedés. 30 másodpercenként frissül.
 5. **Kérdőív:** 1) e-mail + 6 jegyű kód (regisztráció) 2) ország (kötelező) + város (opcionális) 3) beszélt nyelv(ek) 4) kívánt szinkronnyelv → köszönőképernyő megosztás gombokkal.
 6. **Nyílt levél a Rockstar Gamesnek:** rövid kivonat, az egész lenyitható, a támogatók száma automatikusan belekerül.

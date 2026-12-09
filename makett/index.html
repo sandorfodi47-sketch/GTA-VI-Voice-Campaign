@@ -202,30 +202,11 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 .pages.anim section.fx-out{position:absolute;top:0;left:0;right:0;z-index:1;pointer-events:none}
 .pages.anim section{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bg)}
 .pages.anim section.fx-in{position:relative;z-index:2}
-/* Lapos */
-@keyframes slIn{from{transform:translateX(calc(100% * var(--d)))}to{transform:none}}
-@keyframes slOut{to{transform:translateX(calc(-100% * var(--d)))}}
-.pages[data-fx=slide] .fx-in{animation:slIn .45s cubic-bezier(.2,.8,.2,1)}.pages[data-fx=slide] .fx-out{animation:slOut .45s cubic-bezier(.2,.8,.2,1) forwards}
 /* Kártyapakli */
 @keyframes stIn{from{transform:translateX(calc(100% * var(--d)));box-shadow:-30px 0 60px rgba(0,0,0,.7)}to{transform:none;box-shadow:-30px 0 60px rgba(0,0,0,0)}}
 @keyframes stOut{to{transform:translateX(calc(-18% * var(--d))) scale(.88);opacity:.35;border-radius:20px}}
 .pages[data-fx=stack] .fx-in{animation:stIn .5s cubic-bezier(.2,.8,.2,1)}.pages[data-fx=stack] .fx-out{z-index:0;animation:stOut .5s cubic-bezier(.2,.8,.2,1) forwards}
-/* Kocka */
-@keyframes cuIn{from{transform:translateX(calc(50% * var(--d))) rotateY(calc(-90deg * var(--d))) translateX(calc(50% * var(--d)))}to{transform:none}}
-@keyframes cuOut{to{transform:translateX(calc(-50% * var(--d))) rotateY(calc(90deg * var(--d))) translateX(calc(-50% * var(--d)));filter:brightness(.4)}}
-.pages[data-fx=cube] .fx-in{animation:cuIn .6s ease-in-out}.pages[data-fx=cube] .fx-out{animation:cuOut .6s ease-in-out forwards}
-/* Könyvlapozás: a régi lap átfordul a gerinc körül, alatta ott az új */
-@keyframes cuF{to{transform:rotateY(calc(-170deg * var(--d)));filter:brightness(.35)}}
-@keyframes cuU{from{filter:brightness(.55)}to{filter:none}}
-.pages[data-fx=curl] .fx-out{z-index:3;transform-origin:calc(50% - 50% * var(--d)) 50%;animation:cuF .65s cubic-bezier(.4,.1,.3,1) forwards;box-shadow:0 0 50px rgba(0,0,0,.8)}
-.pages[data-fx=curl] .fx-in{animation:cuU .65s ease}
-/* Cover Flow / henger */
-@keyframes cfIn{from{transform:translateX(calc(70% * var(--d))) translateZ(-300px) rotateY(calc(-55deg * var(--d)));opacity:0}to{transform:none;opacity:1}}
-@keyframes cfOut{to{transform:translateX(calc(-70% * var(--d))) translateZ(-300px) rotateY(calc(55deg * var(--d)));opacity:0}}
-.pages[data-fx=flow] .fx-in{animation:cfIn .6s cubic-bezier(.2,.8,.2,1)}.pages[data-fx=flow] .fx-out{animation:cfOut .6s cubic-bezier(.2,.8,.2,1) forwards}
-.fxpick{margin:14px 30px 14px;padding:10px 14px;border:1px dashed var(--yellow);border-radius:12px;color:var(--yellow);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.fxpick select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
-@media (max-width:720px){.fxpick{margin:0 14px 12px}}
+
 </style>
 </head>
 <body>
@@ -361,7 +342,6 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
  </section>
 
  </div>
- <div class="fxpick">Lapozás stílusa (csak a makettben, próbáld ki): <select id="fxSel"><option value="stack">Kártyapakli (Stack)</option><option value="cube">Kocka (Cube)</option><option value="curl">Könyvlapozás (Page Curl)</option><option value="flow">Cover Flow / henger</option><option value="slide">Lapos (Slide)</option></select></div>
  <footer>Független rajongói kezdeményezés. Nem áll kapcsolatban a Rockstar Games-szel vagy a Take-Two Interactive-val, és nem is támogatják. A Grand Theft Auto és a GTA a Take-Two Interactive védjegye.<br>Adatvédelem · Fiókom és szavazatom törlése · Rólunk</footer>
 </div></div>
 
@@ -406,8 +386,7 @@ const menu=document.getElementById("menu");
 document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 // Lapozós nézet: egyszerre egy lap látszik, a menü vált köztük
 const PAGES=["terkep","stat","vote","letter","share"],secs=PAGES.map(id=>document.getElementById(id));
-let cur="terkep",FX=new URLSearchParams(location.search).get("fx")||"stack";
-document.getElementById("fxSel").value=FX;document.getElementById("fxSel").onchange=e=>{FX=e.target.value;};
+let cur="terkep";const FX="stack";
 function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);cur=id;
  const oldEl=secs[from],newEl=secs[to],pg=document.getElementById("pages");
  secs.forEach(sc=>{sc.classList.remove("fx-in","fx-out");if(sc!==newEl&&!(sc===oldEl&&!instant&&from!==to))sc.hidden=true;});

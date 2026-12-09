@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padd
  <!-- TÉRKÉP: a fő elem -->
  <section>
   <div class="maphint">
-   <div><h2>Honnan jönnek a támogatók?</h2><span class="muted" style="font-size:14px">Országonkénti támogatók. Kattints egy buborékra, és látod a városokat is.</span></div>
+   <div><h2>Honnan jönnek a támogatók?</h2><span class="muted" style="font-size:14px">Országonkénti támogatók. Egy kicsit ránagyíthatsz, és egy buborékra kattintva a városokat is látod.</span></div>
    <select class="lang"><option>Minden kívánt nyelv</option><option>Magyar</option><option>Spanyol</option><option>Portugál</option><option>Német</option></select>
   </div>
   <div class="mapwrap"><div id="map"></div></div>
@@ -257,10 +257,13 @@ function draw(){if(layer)return;layer=L.layerGroup().addTo(map);
  COUNTRIES.forEach(([n,a,o,l,v])=>{const cs=CITIES.filter(c=>c[5]===n).sort((x,y)=>y[4]-x[4]).slice(0,5);
   L.marker([a,o],{icon:icon(v,l,true)}).bindPopup(`<b>${n}</b> – ${fmt(v)} támogató<br><span style="color:${C[l]}">■</span> ${l}: ${85+(v%11)}% · <span style="color:#93a1bd">angol: ${3+(v%7)}%</span>`+(cs.length?`<hr style="border:0;border-top:1px solid #2a3756;margin:6px 0"><b>Városok</b><br>`+cs.map(c=>`${c[0]}: ${fmt(c[4])}`).join("<br>"):"")).addTo(layer);});}
 // Rögzített térkép (Sanyi kérése): nem húzható, nem nagyítható, mindig a teljes világ; csak a buborékok kattinthatók
-function initMap(){map=L.map("map",{dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,zoomControl:false});
- const fit=()=>map.setView([22,8],innerWidth<720?1:2,{animate:false});fit();
+function initMap(){const z0=innerWidth<720?1:2;
+ // Sanyi kérése: alapból rögzített teljes világ; egy icipici (1 szintnyi) nagyítás engedélyezett, húzni csak nagyítva lehet
+ map=L.map("map",{minZoom:z0,maxZoom:z0+1,dragging:false,boxZoom:false,keyboard:false,maxBounds:[[-60,-180],[80,180]],maxBoundsViscosity:1});
+ const fit=()=>map.setView([22,8],z0,{animate:false});fit();
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap",className:"dark-tiles"}).addTo(map);
- addEventListener("resize",fit);draw();}
+ map.on("zoomend",()=>{if(map.getZoom()>z0)map.dragging.enable();else{map.dragging.disable();fit();}});
+ draw();}
 // Kérdőív lépései
 let step=1;function showStep(){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.n===step));
  document.querySelectorAll(".steps div").forEach((d,i)=>d.classList.toggle("done",i<Math.min(step,4)));

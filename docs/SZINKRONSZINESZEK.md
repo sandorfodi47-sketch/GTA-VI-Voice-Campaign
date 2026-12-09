@@ -85,6 +85,26 @@ Készült: 2026-12-09. Sanyi kérése: minden választható nyelvhez néhány is
 | Dörner György | Bruce Willis (Ponyvaregény, Drágán add az életed!), Mel Gibson (A rettenthetetlen), Michael Douglas (Elemi ösztön) | https://hu.wikipedia.org/wiki/Dörner_György |
 | Kéri Kitty (nő) | Angelina Jolie (Mr. és Mrs. Smith, Salt ügynök), Kate Beckinsale (Underworld), Catherine Zeta-Jones | https://hu.wikipedia.org/wiki/Kéri_Kitty |
 
+
+**Kemény, karakteres hangok (Sanyi kérésére, forrás: hu.wikipedia):**
+
+| Név | Ismert szerepek | Forrás |
+|---|---|---|
+| Varga Gábor | Jack Reacher (Alan Ritchson, Reacher 1–4. évad) és Ritchson újabb filmjei | https://hu.wikipedia.org/wiki/Reacher_(televíziós_sorozat) |
+| Ligeti Kovács Judit (nő) | Frances Neagley (Maria Sten, Reacher) | https://hu.wikipedia.org/wiki/Reacher_(televíziós_sorozat) |
+| Nagy Ervin | Thor (Chris Hemsworth, minden MCU-film); Lupin (Omar Sy, Netflix); Tyler Rake; Dementus (Furiosa) | https://hu.wikipedia.org/wiki/Chris_Hemsworth |
+| Fekete Ernő | Tony Stark / Vasember (Robert Downey Jr., A Vasember, Bosszúállók: Végjáték) | https://hu.wikipedia.org/wiki/A_Vasember_(film,_2008) |
+| Galambos Péter | Dominic Toretto (Vin Diesel, Halálos iramban); Dwayne Johnson állandó hangja (25 film); Omar Sy (Életrevalók) | https://hu.wikipedia.org/wiki/Vin_Diesel |
+| Epres Attila | Jason Statham állandó hangja (42 film: Feláldozhatók, A méhész, Halálos iramban 6–10.) | https://hu.wikipedia.org/wiki/Jason_Statham |
+| Welker Gábor | Tommy Shelby (Cillian Murphy, Birmingham bandája); Oppenheimer | https://hu.wikipedia.org/wiki/Cillian_Murphy |
+| Háda János | Walter White / Heisenberg (Bryan Cranston, Breaking Bad) | https://hu.wikipedia.org/wiki/Breaking_Bad |
+| Csankó Zoltán | Negan (Jeffrey Dean Morgan, The Walking Dead); The Boys | https://hu.wikipedia.org/wiki/Jeffrey_Dean_Morgan |
+| Rátóti Zoltán | Joker / Arthur Fleck (Joaquin Phoenix, Joker, 2019) | https://hu.wikipedia.org/wiki/Joker_(film,_2019) |
+| László Zsolt | John Wick (Keanu Reeves, 2014); Jason Statham (A szállító 1–2.) | https://hu.wikipedia.org/wiki/John_Wick_(film) |
+| Csondor Kata (nő) | Scarlett Johansson állandó hangja, Fekete Özvegy (összes MCU-film) | https://hu.wikipedia.org/wiki/Scarlett_Johansson |
+| Solecki Janka (nő) | Letty (Michelle Rodriguez, minden Halálos iramban-film); Charlize Theron | https://hu.wikipedia.org/wiki/Michelle_Rodriguez |
+| Létay Dóra (nő) | Charlize Theron (Atomszőke és még 8 film) | https://hu.wikipedia.org/wiki/Charlize_Theron |
+
 Magyar: nagy AAA-játékot alig szinkronizálnak magyarra, ezért itt csak híres filmhangok szerepelnek. Kizárva: Sungun Babacan (török, elhunyt 2022).
 
 ## Kínai (mandarin)

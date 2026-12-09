@@ -6,6 +6,7 @@
 <title>Every Player Deserves a Voice – makett v2</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
 :root{--bg:#0d1321;--panel:#151d30;--panel2:#1c2740;--line:#2a3756;--text:#e8edf7;--muted:#93a1bd;--teal:#2ec4b6;--yellow:#ffbf46}
 *{box-sizing:border-box}
@@ -42,13 +43,14 @@ section{padding:26px}
 h2{font-size:24px;margin:0 0 6px}
 h3{font-size:17px;margin:0 0 10px}
 .mapwrap{position:relative}
-#map{height:520px;border-radius:14px;border:1px solid var(--line)}
+#map{height:520px;border-radius:14px;border:1px solid var(--line);background:#1b2438}
 .maphint{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
 .zoomtag{position:absolute;right:12px;top:12px;z-index:500;background:rgba(13,19,33,.9);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
 .cl{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;color:#0d1321;border:3px solid rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
 .cl span{font-size:12px;line-height:1}
+@media (max-width:720px){.cl span{font-size:10px}.cl{border-width:2px}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .stats .card b{display:block;font-size:26px}
@@ -249,14 +251,22 @@ const COUNTRIES=[["Brazília",-12,-50,"Portugál",21804],["Mexikó",23,-102,"Spa
 const REGIONS=[["Európa",48.5,10,"Német",79119],["Törökország",39,35,"Török",11032],["Oroszország",56,40,"Orosz",9010],["Dél-Amerika",-15,-55,"Portugál",26114],["Mexikó",23,-102,"Spanyol",9120]];
 const CITIES=[["Barcelona",41.39,2.17,"Spanyol",1500],["Madrid",40.42,-3.7,"Spanyol",2500],["Valencia",39.47,-0.38,"Spanyol",820],["Sevilla",37.39,-5.98,"Spanyol",640],["Bilbao",43.26,-2.93,"Spanyol",310],["Budapest",47.5,19.04,"Magyar",3940],["Debrecen",47.53,21.63,"Magyar",820],["Szeged",46.25,20.15,"Magyar",610],["Pécs",46.07,18.23,"Magyar",450],["Győr",47.68,17.63,"Magyar",380],["Miskolc",48.1,20.78,"Magyar",420],["Bécs",48.21,16.37,"Német",1650],["München",48.14,11.58,"Német",2210],["Berlin",52.52,13.4,"Német",3410],["Varsó",52.23,21.01,"Lengyel",3020],["Krakkó",50.06,19.94,"Lengyel",1720],["Párizs",48.86,2.35,"Francia",3300],["Lyon",45.76,4.84,"Francia",980],["Milánó",45.46,9.19,"Olasz",1420],["Róma",41.9,12.5,"Olasz",1890],["Isztambul",41.01,28.97,"Török",4880],["Moszkva",55.75,37.62,"Orosz",3900],["Lisszabon",38.72,-9.14,"Portugál",1210],["São Paulo",-23.55,-46.63,"Portugál",6120],["Rio de Janeiro",-22.9,-43.2,"Portugál",3880],["Mexikóváros",19.43,-99.13,"Spanyol",4100],["Buenos Aires",-34.6,-58.38,"Spanyol",2650]];
 const fmt=n=>n.toLocaleString("hu").replace(/ /g," ");
-function icon(v,l,big){const s=big?Math.round(30+Math.sqrt(v)/4):Math.round(24+Math.sqrt(v)/3.2);
+function icon(v,l,big){const k=innerWidth<720?.72:1;const s=Math.round(k*(big?30+Math.sqrt(v)/4:24+Math.sqrt(v)/3.2));
  return L.divIcon({className:"",iconSize:[s,s],html:`<div class="cl" style="width:${s}px;height:${s}px;background:${C[l]}"><span>${v>=10000?(v/1000).toFixed(1).replace(".",",")+"e":fmt(v)}</span></div>`});}
 let map,layer;
 function draw(){const z=map.getZoom();if(layer)map.removeLayer(layer);layer=L.layerGroup().addTo(map);
  const lvl=z<=3?"r":z<5?"c":"t";document.getElementById("ztag").textContent={r:"Nézet: régiók",c:"Nézet: országok",t:"Nézet: városok"}[lvl];
  ({r:REGIONS,c:COUNTRIES,t:CITIES})[lvl].forEach(([n,a,o,l,v])=>L.marker([a,o],{icon:icon(v,l,lvl!=="t")}).bindPopup(`<b>${n}</b><br>${fmt(v)} támogató<br><span style="color:${C[l]}">■</span> ${l}: ${85+(v%11)}%<br><span style="color:#93a1bd">Angol: ${3+(v%7)}% · egyéb: ${2+(v%4)}%</span>`).addTo(layer));}
-function initMap(z,c){map=L.map("map",{scrollWheelZoom:true,worldCopyJump:true}).setView(c,z);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap",className:"dark-tiles"}).addTo(map);
+function initMap(z,c){map=L.map("map",{scrollWheelZoom:true,minZoom:1,maxZoom:7,maxBounds:[[-70,-200],[85,200]]}).setView(c,z);
+ // Egyszerű alaptérkép: csak a szárazföld és halvány országhatárok, felirat nélkül (Natural Earth 1:50m)
+ fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(r=>r.json()).then(t=>{
+  const g=topojson.feature(t,t.objects.countries);
+  // dátumvonal: a gyűrűk hosszúságát „kibontjuk”, hogy ne húzzon vízszintes csíkot; az Antarktiszt elhagyjuk
+  const unwrap=r=>{for(let i=1;i<r.length;i++){let d=r[i][0]-r[i-1][0];if(d>180)r[i][0]-=360;else if(d<-180)r[i][0]+=360;}};
+  g.features=g.features.filter(f=>f.id!=="010");
+  g.features.forEach(f=>{const c=f.geometry.coordinates;(f.geometry.type==="Polygon"?[c]:c).forEach(poly=>poly.forEach(unwrap));});
+  L.geoJSON(g,{interactive:false,style:{color:"#33415f",weight:.7,fillColor:"#0f1626",fillOpacity:1}}).addTo(map);});
+ map.attributionControl.addAttribution("Natural Earth");
  map.on("zoomend",draw);draw();}
 // Kérdőív lépései
 let step=1;function showStep(){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.n===step));

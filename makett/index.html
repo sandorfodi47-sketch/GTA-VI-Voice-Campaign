@@ -208,7 +208,7 @@ button,.chip,.menu a{touch-action:manipulation}
   <h1>GTA VI – Every Player Deserves a Voice</h1>
   <p class="slogan" id="w_s"></p>
   <p class="tnote" id="w_tn" hidden>Translation coming soon · a fordítás hamarosan elkészül</p>
-  <div class="wtext"><p><b id="w_1"></b></p><p id="w_2"></p><p id="w_3"></p><p id="w_4"></p><p><b id="w_5"></b></p></div>
+  <div class="wtext"><p><b id="w_1"></b></p><p id="w_2"></p><p><b id="w_5"></b></p></div>
   <p class="disc" id="w_d"></p>
   <div id="readEnd"></div>
   <button class="btn" id="w_go"></button>
@@ -396,7 +396,7 @@ document.getElementById("spokeOther").innerHTML="<option>+ További beszélt nye
 const READ={"hu": "Elolvastam, tovább →", "en": "I've read it, continue →", "es": "Lo he leído, continuar →", "pt": "Li, continuar →", "de": "Gelesen, weiter →", "fr": "J'ai lu, continuer →", "it": "Ho letto, continua →", "pl": "Przeczytałem, dalej →", "tr": "Okudum, devam →", "ru": "Прочитал(а), далее →", "zh": "我已阅读，继续 →", "ja": "読みました、次へ →", "ko": "다 읽었어요, 계속 →", "ar": "قرأت، متابعة ←", "hi": "पढ़ लिया, आगे बढ़ें →", "id": "Sudah kubaca, lanjut →", "vi": "Tôi đã đọc, tiếp tục →", "th": "อ่านแล้ว ไปต่อ →", "fil": "Nabasa ko na, tuloy →", "fa": "خواندم، ادامه ←", "he": "קראתי, המשך ←", "nl": "Gelezen, verder →", "sv": "Jag har läst, fortsätt →", "no": "Lest, videre →", "da": "Læst, videre →", "fi": "Luin, jatka →", "cs": "Přečteno, pokračovat →", "sk": "Prečítané, pokračovať →", "sl": "Prebrano, naprej →", "ro": "Am citit, continuă →", "uk": "Прочитав(-ла), далі →", "hr": "Pročitao/la sam, dalje →", "sr": "Pročitao/la sam, dalje →", "bg": "Прочетох, напред →", "el": "Το διάβασα, συνέχεια →", "lt": "Perskaičiau, toliau →", "lv": "Izlasīju, tālāk →", "et": "Lugesin, edasi →"};
 const paper=document.getElementById("paper"),pinner=document.getElementById("pinner"),goBtn=document.getElementById("w_go");
 function setLang(k){const t=WT[k]||WT.en,meta=ALL.find(a=>a[0]===k)||ALL[0];document.getElementById("w_tn").hidden=!!WT[k];document.documentElement.lang=k;
- ["s","1","2","3","4","5"].forEach((id,i)=>document.getElementById("w_"+id).textContent=t[i+2]);
+ ["s","1","2","3","4","5"].forEach((id,i)=>{const el=document.getElementById("w_"+id);if(el)el.textContent=t[i+2];});
  goBtn.textContent=READ[k]||READ.en;document.getElementById("w_d").textContent=t[9];
  document.getElementById("pflag").src=`https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${meta[3]}.svg`;document.getElementById("pname").textContent=meta[1];
  document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k));

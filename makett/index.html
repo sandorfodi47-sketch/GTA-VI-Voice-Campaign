@@ -207,6 +207,12 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 @keyframes stOut{to{transform:translateX(calc(-18% * var(--d))) scale(.88);opacity:.35;border-radius:20px}}
 .pages[data-fx=stack] .fx-in{animation:stIn .5s cubic-bezier(.2,.8,.2,1)}.pages[data-fx=stack] .fx-out{z-index:0;animation:stOut .5s cubic-bezier(.2,.8,.2,1) forwards}
 
+.letter{max-width:720px;margin:0 auto}
+.letter p,.letter li{font-size:15.5px}
+.letter ol,.letter ul{padding-left:22px;margin:4px 0 14px}.letter li{margin-bottom:6px}
+.ltargy{font-style:italic;color:#555;margin-top:-4px}
+.lalair{margin-top:18px}.lalair span{font-size:13px;color:#666}
+.lgomb{text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -252,16 +258,42 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
   <button class="burger" id="burger" aria-label="Menü">☰</button>
  </div>
  <nav class="menu" id="menu">
+  <a data-go="letter"><span>✉️</span>Nyílt levél</a>
   <a data-go="terkep"><span>🗺️</span>Térkép</a>
   <a data-go="stat"><span>📊</span>Statisztika</a>
   <a data-go="vote"><span>🗳️</span>Szavazás</a>
-  <a data-go="letter"><span>✉️</span>Nyílt levél</a>
   <a data-go="share"><span>📣</span>Megosztás</a>
  </nav>
  </header>
 
  <!-- TÉRKÉP: a fő elem -->
  <div class="pages" id="pages">
+ <section id="letter">
+  <div class="letter">
+   <h3>Nyílt levél a Rockstar Gamesnek</h3>
+   <p class="ltargy">Tárgy: szinkron és felirat a Grand Theft Auto VI-hoz – a játékosok kérése</p>
+   <p>Kedves Rockstar Games!</p>
+   <p>Mi, az aláírók, a világ minden tájáról érkező játékosok vagyunk. A Grand Theft Auto VI november 19-én megjelent, és rekordokat döntött. Gratulálunk hozzá: Leonida világa, Lucia és Jason története mindannyiunkat magával ragadott.</p>
+   <p>Éppen ezért írunk. A játék szereplői ma csak angolul beszélnek, a feliratok és a menük pedig nagyjából tizenhárom nyelven érhetők el. Rengeteg játékos ezért nem a saját nyelvén éli át a történetet, és sokan még anyanyelvi feliratot sem kapnak.</p>
+   <p><b>Kérésünk:</b></p>
+   <ol>
+    <li><b>Szinkron</b> a legtöbbet kért nyelveken, frissítésként, lépésről lépésre: elsőként a fő történetre és a főszereplőkre.</li>
+    <li><b>Felirat és menü</b> azokon a nyelveken is, amelyek ma hiányoznak, például magyarul, törökül, arabul, hollandul, csehül és görögül.</li>
+    <li>Az <b>eredeti angol hang</b> maradjon mindig választható.</li>
+   </ol>
+   <p><b>Miért fontos ez?</b></p>
+   <ul>
+    <li>A GTA párbeszédeinek nagy része vezetés, üldözés és lövöldözés közben hangzik el. Ilyenkor a felirat olvasása vagy a játéktól, vagy a történettől veszi el a figyelmet.</li>
+    <li>Sok játékosnak a felirat nem valódi megoldás: a fiataloknak, az idősebbeknek, az olvasási nehézséggel élőknek és a gyengénlátóknak. Nekik a szinkron a hozzáférhetőséget jelenti.</li>
+    <li>Megoldható: az elmúlt években több nagy, nyílt világú játék is megjelent teljes szinkronnal tíz vagy több nyelven. Tudjuk, hogy a GTA VI szövege ennél is több, ezért fokozatos megoldást kérünk, a legkeresettebb nyelvekkel kezdve.</li>
+    <li>Nem véleményt hozunk, hanem adatot: minden aláírás egy megerősített e-mail-címhez kötött, egy ember egy szavazatot ad. Az oldalon országonként és nyelvenként látható, hol mekkora az igény.</li>
+   </ul>
+   <p>Tiszteljük az eredeti szinkronszínészek munkáját, és nem le akarjuk cserélni őket. Azt szeretnénk, hogy ugyanazt az élményt mindenki a saját nyelvén kaphassa meg.</p>
+   <p>Kérjük, vizsgálják meg ezt a lehetőséget, és adjanak hírt a döntésükről a játékosoknak.</p>
+   <p class="lalair">Tisztelettel:<br><b>128 437 megerősített aláíró 94 országból</b><br><span>Every Player Deserves a Voice – független rajongói kezdeményezés</span></p>
+   <div class="lgomb"><button class="btn" data-go="vote">✍️ Aláírom a levelet</button></div>
+  </div>
+ </section>
  <section id="terkep">
   <div class="maphint">
    <div><h2>Honnan jönnek a támogatók?</h2><span class="muted" style="font-size:14px">Országonkénti támogatók. Egy kicsit ránagyíthatsz, és egy buborékra kattintva a városokat is látod.</span></div>
@@ -326,14 +358,6 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
  </section>
 
  <!-- NYÍLT LEVÉL -->
- <section id="letter" style="padding-top:0">
-  <div class="letter">
-   <h3>Nyílt levél a Rockstar Gamesnek</h3>
-   <p>Kedves Rockstar Games! Játékosok vagyunk 94 országból. A GTA VI-ra évek óta várunk, és szeretnénk, ha minél többen a saját nyelvükön élhetnék át a történetet…</p>
-   <p><i>(A teljes levelet Péntek és Sanyi írja meg, ez csak helykitöltő.)</i></p>
-   <p style="margin:0">Aláírók: <b>128 437 megerősített játékos a világ minden tájáról</b> · <a href="#" style="color:#1a7d74">Teljes levél ▾</a></p>
-  </div>
- </section>
 
  <!-- MEGOSZTÁS -->
  <section id="share" style="padding-top:0">
@@ -385,8 +409,8 @@ document.querySelectorAll(".share").forEach(d=>{d.innerHTML=shareHTML;d.querySel
 const menu=document.getElementById("menu");
 document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 // Lapozós nézet: egyszerre egy lap látszik, a menü vált köztük
-const PAGES=["terkep","stat","vote","letter","share"],secs=PAGES.map(id=>document.getElementById(id));
-let cur="terkep";const FX="stack";
+const PAGES=["letter","terkep","stat","vote","share"],secs=PAGES.map(id=>document.getElementById(id));
+let cur="letter";const FX="stack";
 function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);cur=id;
  const oldEl=secs[from],newEl=secs[to],pg=document.getElementById("pages");
  secs.forEach(sc=>{sc.classList.remove("fx-in","fx-out");if(sc!==newEl&&!(sc===oldEl&&!instant&&from!==to))sc.hidden=true;});
@@ -439,7 +463,7 @@ function setLang(k){const t=WT[k]||WT.en,meta=ALL.find(a=>a[0]===k)||ALL[0];docu
  document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k));
  pinner.dir=["ar","fa","he"].includes(k)?"rtl":"ltr";}
 function openPaper(k){setLang(k);goBtn.classList.remove("show");pinner.scrollTop=0;paper.classList.add("open");paper.setAttribute("aria-hidden","false");setTimeout(checkRead,500);}
-function closePaper(){paper.classList.remove("open");paper.setAttribute("aria-hidden","true");}
+function closePaper(){document.querySelectorAll(".flags button.on").forEach(b=>b.classList.remove("on"));paper.classList.remove("open");paper.setAttribute("aria-hidden","true");}
 // „Elolvastam, tovább” csak akkor jelenik meg, ha a lap alja (a szöveg vége) látszik
 const readEnd=document.getElementById("readEnd");
 function checkRead(){const r=readEnd.getBoundingClientRect(),b=pinner.getBoundingClientRect();if(paper.classList.contains("open")&&r.top-b.top<=b.height+2)goBtn.classList.add("show");}
@@ -451,7 +475,7 @@ goBtn.onclick=()=>{closePaper();openMain();};
 if(P.get("clk"))setTimeout(()=>document.querySelector(`.flags button[data-l="${P.get("clk")}"]`).click(),800);
 if(P.get("freeze")){const st=document.createElement("style");st.textContent=".pages.anim section{animation-play-state:paused!important;animation-delay:-.28s!important}";document.head.appendChild(st);goPage.t=0;}
 if(P.get("nx"))setTimeout(()=>{goPage(PAGES[+P.get("nx")]);},1500);
-{const k0=P.get("lang")||(navigator.language||"en").slice(0,2);document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k0));if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
+{const k0=P.get("lang")||(navigator.language||"en").slice(0,2);if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
 
 step=+(P.get("step")||1);showStep();
 if(P.get("s")==="main"){openMain();if(P.get("scroll"))goPage(P.get("scroll"),true);}

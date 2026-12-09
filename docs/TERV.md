@@ -134,7 +134,7 @@ create table letter_signatures (
 Sanyi kérése: **egyetlen, letisztult, „A4-es lap” szerű oldal**, és a térkép a fő elem. Ezért nem külön menüpontos oldalakat építünk, hanem egy hosszú, görgethető lapot, horgonyokkal.
 
 1. **Üdvözlőképernyő (Sanyi döntése):** csak a jel, a cím és mind a 38 zászló egy rácsban (nincs „További nyelvek” gomb), szöveg nélkül. Zászlóra kattintva alulról felcsúszik egy lap, mintha papírt hajtanánk fel, rajta röviden (Sanyi: ne terheljük túl az embereket) a szlogen, a kérdés, egy mondat a célról, a záró mondat és a rajongói nyilatkozat az adott nyelven. A „←” gombbal vissza lehet lépni a zászlókhoz. Az „Elolvastam, tovább →” gomb mindig a lap alján, a szöveg végén van (ha nem fér ki, a lapot görgetni kell), és a főoldalra visz.
-2. **Fejléc + menü (HUD), mindig fent marad:** a kampány neve, a támogatók élő száma, nyelvválasztó, „Szavazok” gomb; alatta menü: Térkép · Statisztika · Szavazás · Nyílt levél · Megosztás. Lapozós (Sanyi döntése): egyszerre egy lap látszik, a menü vált köztük Kártyapakli (Stack) effekttel: az új lap rácsúszik, a régi hátracsúszik és elhalványul (Sanyi választása); alul nincs lapozó (Sanyi kérése), csak a fenti menü; telefonon oldalra húzással is lapozható. Telefonon ☰ gomb nyitja a menüt.
+2. **Fejléc + menü (HUD), mindig fent marad:** a kampány neve, a támogatók élő száma, nyelvválasztó, „Szavazok” gomb; alatta menü: Nyílt levél · Térkép · Statisztika · Szavazás · Megosztás (a Nyílt levél az első lap, Sanyi kérése). Lapozós (Sanyi döntése): egyszerre egy lap látszik, a menü vált köztük Kártyapakli (Stack) effekttel: az új lap rácsúszik, a régi hátracsúszik és elhalványul (Sanyi választása); alul nincs lapozó (Sanyi kérése), csak a fenti menü; telefonon oldalra húzással is lapozható. Telefonon ☰ gomb nyitja a menüt.
 3. **Világtérkép (fő elem):** rögzített, nem húzható és nem nagyítható. Országonkénti buborékok látszanak rajta számmal; kattintásra a felugró ablak megmutatja a városokat is („Barcelona 1 500”, „Madrid 2 500”). Szín = vezető kívánt nyelv; kattintásra nyelvi bontás jelenik meg. Nyelvszűrő is van.
 4. **Élő statisztika sáv:** összes támogató, országok száma, nyelvi rangsor, napi növekedés. 30 másodpercenként frissül.
 5. **Kérdőív:** 1) e-mail + 6 jegyű kód (regisztráció) 2) ország (kötelező) + város (opcionális) 3) beszélt nyelv(ek) 4) kívánt szinkronnyelv → köszönőképernyő megosztás gombokkal.
@@ -164,3 +164,10 @@ Sanyi kérése: **egyetlen, letisztult, „A4-es lap” szerű oldal**, és a t�
 3. A nyílt levél szövegét Péntek írja meg, vagy Sanyi diktálja?
 4. Kell-e e-mailes értesítő („szólunk, ha a levelet elküldtük”)? Ehhez külön adatvédelmi hozzájárulás kell, ezért később ajánlott bevezetni.
 5. Levélküldő: maradhat az ingyenes Brevo (300 regisztrációs levél/nap)? Ha a kampány nagyot megy, fizetős csomag kell, erről akkor döntünk.
+
+
+## Nyílt levél – ellenőrzött tények (2026-12-09)
+- A GTA VI 2026. november 19-én megjelent (két halasztás után: 2025 ősz → 2026. május 26. → 2026. november 19.). A Take-Two szerint az első nap 3,79 milliárd dollár volt az eladás.
+- Hang: csak angol. Felirat és menü kb. 13 nyelven (angol, francia, olasz, német, spanyol – Spanyolország és Latin-Amerika, lengyel, orosz, koreai, japán, egyszerűsített és hagyományos kínai, portugál). A pontos listát (például a portugál változatot) a hivatalos áruházi oldalon kell még ellenőrizni.
+- A GTA V és a Red Dead Redemption 2 is csak angol hanggal jelent meg, 13 feliratnyelvvel (Rockstar Support).
+- A levél nem állít konkrét eladási számot, és nem nevez meg más játékot. Ha új nyelvi frissítés jelenik meg, a levelet frissíteni kell.

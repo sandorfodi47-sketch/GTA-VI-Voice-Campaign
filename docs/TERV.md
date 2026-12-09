@@ -134,15 +134,15 @@ create table letter_signatures (
 Sanyi kérése: **egyetlen, letisztult, „A4-es lap” szerű oldal**, és a térkép a fő elem. Ezért nem külön menüpontos oldalakat építünk, hanem egy hosszú, görgethető lapot, horgonyokkal.
 
 1. **Üdvözlőképernyő (első látogatáskor), Sanyi döntése:** fent a jel, alatta a 10 nyelv zászlója a nyelv saját nevével, alattuk a cím, a szlogen és Péntek üdvözlőszövege. Zászlóra kattintva a szöveg azonnal arra a nyelvre vált (alapból a böngésző nyelvén jelenik meg). A „Tovább <nyelven> →” gomb ezen a nyelven viszi tovább a teljes oldalt. Legalul a rajongói nyilatkozat, szintén a választott nyelven. Zászlók: flag-icons SVG; az angolnál a brit, a spanyolnál a spanyol, a portugálnál a brazil zászló.
-2. **Fejléc:** a kampány neve, a támogatók élő összesített száma, nyelvváltó, „Szavazok” gomb.
+2. **Fejléc + menü (HUD), mindig fent marad:** a kampány neve, a támogatók élő száma, nyelvválasztó, „Szavazok” gomb; alatta menü: Térkép · Statisztika · Szavazás · Nyílt levél · Megosztás. Kattintásra egyből az adott részhez gördül, görgetéskor kijelöli, hol vagy. Telefonon ☰ gomb nyitja.
 3. **Világtérkép (fő elem):** rögzített, nem húzható és nem nagyítható. Országonkénti buborékok látszanak rajta számmal; kattintásra a felugró ablak megmutatja a városokat is („Barcelona 1 500”, „Madrid 2 500”). Szín = vezető kívánt nyelv; kattintásra nyelvi bontás jelenik meg. Nyelvszűrő is van.
 4. **Élő statisztika sáv:** összes támogató, országok száma, nyelvi rangsor, napi növekedés. 30 másodpercenként frissül.
 5. **Kérdőív:** 1) e-mail + 6 jegyű kód (regisztráció) 2) ország (kötelező) + város (opcionális) 3) beszélt nyelv(ek) 4) kívánt szinkronnyelv → köszönőképernyő megosztás gombokkal.
 6. **Nyílt levél a Rockstar Gamesnek:** rövid kivonat, az egész lenyitható, a támogatók száma automatikusan belekerül.
-7. **Megosztás:** Discord (link másolása), Reddit, Facebook, X, WhatsApp. Előre megírt szöveg a kiválasztott nyelven.
+7. **Megosztás:** telefonon „Megosztás…” gomb (a telefon saját megosztója), továbbá Facebook, Messenger, Instagram, TikTok, X, Threads, Reddit, Discord, WhatsApp, Telegram, Viber, VK, e-mail és link másolása. Instagramnál, TikToknál és Discordnál nincs webes megosztó link, ott a gomb kimásolja a szöveget és a linket. Előre megírt szöveg a választott nyelven.
 8. **Lábléc:** rajongói nyilatkozat, Adatvédelem (`/privacy`), Fiókom és szavazatom törlése, Rólunk (`/about`).
 
-**Nyelvek az első körben (felület és szinkronszavazás is), összesen 10:** angol (eredeti), spanyol (a latin-amerikai és a mexikói közönséget is lefedi), brazíliai portugál, német, francia, olasz, lengyel, török, orosz, magyar. A szavazásnál „egyéb nyelv” is választható egy listából (pl. román, cseh, ukrán, arab, japán), hogy lássuk a következő kör igényét.
+**Nyelvek (Sanyi kérése: a fontosabb nyelvek, nem a világ összes nyelve; a kínai egyetlen „kínai”), 38:** angol, spanyol, brazil portugál, német, francia, olasz, lengyel, török, orosz, magyar (ez a 10 elöl, zászlóval) + kínai, japán, koreai, arab, hindi, indonéz, vietnámi, thai, filippínó, perzsa, héber, holland, svéd, norvég, dán, finn, cseh, szlovák, szlovén, román, ukrán, horvát, szerb, bolgár, görög, litván, lett, észt (a „További nyelvek” gomb alatt). Mind választható felületi nyelvnek, beszélt nyelvnek és kívánt szinkronnyelvnek. A fordítás: az első 10 nyelvet kézzel ellenőrizzük; a többit induláskor AI fordítja, és anyanyelvi önkéntesek javíthatják. Amíg nincs kész egy nyelv, angolul jelenik meg „fordítás hamarosan” jelzéssel.
 
 ## 5. Mérföldkövek
 

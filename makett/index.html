@@ -223,7 +223,7 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 @keyframes cfIn{from{transform:translateX(calc(70% * var(--d))) translateZ(-300px) rotateY(calc(-55deg * var(--d)));opacity:0}to{transform:none;opacity:1}}
 @keyframes cfOut{to{transform:translateX(calc(-70% * var(--d))) translateZ(-300px) rotateY(calc(55deg * var(--d)));opacity:0}}
 .pages[data-fx=flow] .fx-in{animation:cfIn .6s cubic-bezier(.2,.8,.2,1)}.pages[data-fx=flow] .fx-out{animation:cfOut .6s cubic-bezier(.2,.8,.2,1) forwards}
-.fxpick{margin:0 30px 14px;padding:10px 14px;border:1px dashed var(--yellow);border-radius:12px;color:var(--yellow);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fxpick{margin:14px 30px 14px;padding:10px 14px;border:1px dashed var(--yellow);border-radius:12px;color:var(--yellow);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fxpick select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
 @media (max-width:720px){.fxpick{margin:0 14px 12px}}
 </style>
@@ -361,7 +361,6 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
  </section>
 
  </div>
- <div class="pager"><button class="pgbtn" id="pgPrev"></button><div class="pdots"><i></i><i></i><i></i><i></i><i></i></div><button class="pgbtn" id="pgNext"></button></div>
  <div class="fxpick">Lapozás stílusa (csak a makettben, próbáld ki): <select id="fxSel"><option value="stack">Kártyapakli (Stack)</option><option value="cube">Kocka (Cube)</option><option value="curl">Könyvlapozás (Page Curl)</option><option value="flow">Cover Flow / henger</option><option value="slide">Lapos (Slide)</option></select></div>
  <footer>Független rajongói kezdeményezés. Nem áll kapcsolatban a Rockstar Games-szel vagy a Take-Two Interactive-val, és nem is támogatják. A Grand Theft Auto és a GTA a Take-Two Interactive védjegye.<br>Adatvédelem · Fiókom és szavazatom törlése · Rólunk</footer>
 </div></div>
@@ -407,7 +406,6 @@ const menu=document.getElementById("menu");
 document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 // Lapozós nézet: egyszerre egy lap látszik, a menü vált köztük
 const PAGES=["terkep","stat","vote","letter","share"],secs=PAGES.map(id=>document.getElementById(id));
-const PNAME={terkep:"🗺️ Térkép",stat:"📊 Statisztika",vote:"🗳️ Szavazás",letter:"✉️ Nyílt levél",share:"📣 Megosztás"};
 let cur="terkep",FX=new URLSearchParams(location.search).get("fx")||"stack";
 document.getElementById("fxSel").value=FX;document.getElementById("fxSel").onchange=e=>{FX=e.target.value;};
 function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);cur=id;
@@ -418,21 +416,14 @@ function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);c
   void newEl.offsetWidth;oldEl.classList.add("fx-out");newEl.classList.add("fx-in");
   clearTimeout(goPage.t);if(!new URLSearchParams(location.search).get("freeze"))goPage.t=setTimeout(()=>{oldEl.hidden=true;oldEl.classList.remove("fx-out");newEl.classList.remove("fx-in");pg.classList.remove("anim");},700);}
  document.querySelectorAll(".menu a").forEach(a=>a.classList.toggle("on",a.dataset.go===id));
- const pv=document.getElementById("pgPrev"),nx=document.getElementById("pgNext");
- pv.style.visibility=to>0?"visible":"hidden";nx.style.visibility=to<PAGES.length-1?"visible":"hidden";
- if(to>0)pv.textContent="← "+PNAME[PAGES[to-1]];if(to<PAGES.length-1)nx.textContent=PNAME[PAGES[to+1]]+" →";
- document.querySelectorAll(".pdots i").forEach((d,i)=>d.classList.toggle("on",i===to));
  if(!instant)scrollTo({top:0});
  if(id==="terkep"&&map)setTimeout(()=>map.invalidateSize(),30);}
 document.querySelectorAll("#main [data-go]").forEach(a=>a.onclick=ev=>{ev.preventDefault();menu.classList.remove("open");goPage(a.dataset.go);});
-document.getElementById("pgPrev").onclick=()=>goPage(PAGES[Math.max(0,PAGES.indexOf(cur)-1)]);
-document.getElementById("pgNext").onclick=()=>goPage(PAGES[Math.min(PAGES.length-1,PAGES.indexOf(cur)+1)]);
-document.querySelectorAll(".pdots i").forEach((d,i)=>d.onclick=()=>goPage(PAGES[i]));
 // telefonon oldalra húzással is lehet lapozni
 {let x0=null,y0=0;const m=document.querySelector("#main .sheet");
  m.addEventListener("touchstart",e=>{if(e.target.closest("#map"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  m.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?document.getElementById("pgNext"):document.getElementById("pgPrev")).click();},{passive:true});}
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)goPage(PAGES[Math.max(0,Math.min(PAGES.length-1,PAGES.indexOf(cur)+(dx<0?1:-1)))]);},{passive:true});}
 if(new URLSearchParams(location.search).get("menu"))menu.classList.add("open");
 // Kérdőív lépései
 let step=1;function showStep(){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.n===step));
@@ -480,7 +471,7 @@ document.querySelectorAll(".flags button").forEach(b=>b.onclick=()=>openPaper(b.
 goBtn.onclick=()=>{closePaper();openMain();};
 if(P.get("clk"))setTimeout(()=>document.querySelector(`.flags button[data-l="${P.get("clk")}"]`).click(),800);
 if(P.get("freeze")){const st=document.createElement("style");st.textContent=".pages.anim section{animation-play-state:paused!important;animation-delay:-.28s!important}";document.head.appendChild(st);goPage.t=0;}
-if(P.get("nx"))setTimeout(()=>{for(let i=0;i<+P.get("nx");i++)document.getElementById("pgNext").click();},1500);
+if(P.get("nx"))setTimeout(()=>{goPage(PAGES[+P.get("nx")]);},1500);
 {const k0=P.get("lang")||(navigator.language||"en").slice(0,2);document.querySelectorAll(".flags button").forEach(b=>b.classList.toggle("on",b.dataset.l===k0));if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
 
 step=+(P.get("step")||1);showStep();

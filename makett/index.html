@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Player Deserves a Voice – makett v2</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#0d1321;--panel:#151d30;--panel2:#1c2740;--line:#2a3756;--text:#e8edf7;--muted:#93a1bd;--teal:#2ec4b6;--yellow:#ffbf46}
+*{box-sizing:border-box}
+body{margin:0;background:#080c16;color:var(--text);font:16px/1.55 "Segoe UI",Inter,system-ui,sans-serif}
+a{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#06201d;font-weight:700;border:0;border-radius:10px;padding:12px 24px;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.muted{color:var(--muted)}
+.logo svg{flex:none}
+/* ÜDVÖZLŐ */
+#welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(ellipse at top,#16233f 0,#080c16 70%)}
+.wbox{max-width:760px;text-align:center}
+.wbox h1{font-size:40px;line-height:1.15;margin:18px 0 6px}
+.slogan{color:var(--yellow);font-size:20px;font-weight:600;margin:0 0 22px}
+.wtext{color:#c9d3e6;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:26px}
+.wtext p{margin:0 0 10px}.wtext p:last-child{margin:0}
+.wtext b{color:var(--text)}
+.langs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 26px}
+.langs button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px 8px;font:inherit;cursor:pointer}
+.langs button:hover,.langs button.on{border-color:var(--teal);background:rgba(46,196,182,.14)}
+.langs small{display:block;color:var(--muted);font-size:12px}
+.disc{font-size:13px;color:var(--muted)}
+/* FŐOLDAL – „A4-es lap” */
+#main{display:none}
+.sheet{max-width:920px;margin:0 auto;background:var(--bg);min-height:100vh;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.fan{background:#0a0f1a;color:var(--muted);font-size:12.5px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:16px;padding:14px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(13,19,33,.96);z-index:1000}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;flex:1}
+.total{text-align:right;line-height:1.1}
+.total b{font-size:22px;color:var(--yellow)}
+.total small{display:block;color:var(--muted);font-size:12px}
+select.lang{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:7px 10px;border-radius:8px;font:inherit}
+section{padding:26px}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 10px}
+.mapwrap{position:relative}
+#map{height:520px;border-radius:14px;border:1px solid var(--line)}
+.maphint{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+.zoomtag{position:absolute;right:12px;top:12px;z-index:500;background:rgba(13,19,33,.9);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
+.cl{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;color:#0d1321;border:3px solid rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+.cl span{font-size:12px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats .card b{display:block;font-size:26px}
+.stats .card small{color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:13px;font-weight:400}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.bars .row{display:grid;grid-template-columns:140px 1fr 60px;gap:10px;align-items:center;margin:7px 0}
+.bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.steps{display:flex;gap:6px;margin:12px 0 4px}
+.steps div{flex:1;height:6px;border-radius:3px;background:var(--panel2)}
+.steps div.done{background:var(--teal)}
+.steplbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:16px}
+.steplbl span.on{color:var(--teal);font-weight:600}
+.step{display:none}.step.on{display:block}
+.field{margin:14px 0}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font:inherit}
+.code{display:flex;gap:8px}.code input{width:48px;text-align:center;font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;user-select:none;font-size:15px}
+.chip.on{border-color:var(--teal);background:rgba(46,196,182,.15)}
+.chip.star{border-color:var(--yellow);background:rgba(255,191,70,.15)}
+.note{font-size:13px;color:var(--muted);background:rgba(46,196,182,.07);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:12px}
+.nav{display:flex;justify-content:space-between;margin-top:20px}
+.letter{background:#f4f1ea;color:#1d1d1d;border-radius:14px;padding:26px 32px;font-family:Georgia,serif;line-height:1.7}
+.letter h3{font-family:Georgia,serif;font-size:21px}
+.share{display:flex;gap:10px;flex-wrap:wrap}
+.share button{display:flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;color:#fff;cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:20px 26px;text-align:center}
+.dark-tiles{filter:invert(1) hue-rotate(200deg) brightness(.85) contrast(.9) saturate(.4)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--text)}
+.thanks{text-align:center}
+/* Tablet */
+@media (max-width:960px){.sheet{border:0}}
+/* Telefon */
+@media (max-width:720px){
+ body{font-size:15px}
+ #welcome{padding:24px 14px;align-items:flex-start}
+ .wbox h1{font-size:26px}.slogan{font-size:16px}
+ .wtext{padding:16px 16px;font-size:14.5px}
+ .langs{grid-template-columns:repeat(2,1fr);gap:8px}
+ .langs button{padding:11px 6px}
+ header{flex-wrap:wrap;gap:8px 10px;padding:10px 14px}
+ header .logo{flex:1 1 100%;font-size:14.5px}
+ header .total{text-align:left;flex:1}
+ header .total b{font-size:19px}
+ section{padding:18px 14px}
+ h2{font-size:20px}
+ #map{height:380px}
+ .stats{grid-template-columns:1fr 1fr;gap:8px}
+ .stats .card b{font-size:21px}
+ .bars .row{grid-template-columns:86px 1fr 46px;gap:8px;font-size:14px}
+ .row2{grid-template-columns:1fr}
+ .card{padding:14px}
+ .steplbl{font-size:11px}
+ .code input{width:40px;font-size:18px;padding:9px 0}
+ .nav .btn{padding:11px 16px;font-size:15px}
+ .letter{padding:20px 18px}
+ .share button{flex:1 1 45%;justify-content:center}
+}
+@media (max-width:380px){.code{gap:5px}.code input{width:36px}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. ÜDVÖZLŐKÉPERNYŐ + NYELVVÁLASZTÁS ===== -->
+<div id="welcome">
+ <div class="wbox">
+  <div class="logo" style="justify-content:center;flex:none">
+   <svg width="56" height="56" viewBox="0 0 34 34"><path d="M4 6h26a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H14l-7 6v-6H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#2ec4b6"/><circle cx="17" cy="15.5" r="6.5" fill="none" stroke="#0d1321" stroke-width="2"/><path d="M10.5 15.5h13M17 9c-2.5 3.5-2.5 9.5 0 13M17 9c2.5 3.5 2.5 9.5 0 13" stroke="#0d1321" stroke-width="1.6" fill="none"/></svg>
+  </div>
+  <h1>GTA VI – Every Player Deserves a Voice</h1>
+  <p class="slogan">Egy világ. Egy játék. Sok nyelv. Egy közös cél.</p>
+  <div class="wtext">
+   <p><b>Szeretnéd, hogy a GTA VI szereplői a saját nyelveden szólaljanak meg?</b></p>
+   <p>Kezdeményezésünk célja, hogy világszerte összefogjuk a játékosokat, és közösen mutassuk meg a Rockstar Games számára a többnyelvű szinkron iránti valós igényt.</p>
+   <p>Kérjük, válaszd ki az anyanyelvedet, és regisztrációt követően töltsd ki rövid kérdőívünket! A kezdeményezés hitelessége érdekében fontos, hogy minden résztvevő valós adatokat adjon meg, és csak egyszer szavazzon.</p>
+   <p>A megvalósítás nem garantált, hiszen a végső döntés a Rockstar Games kezében van. Együtt azonban megmutathatjuk, hogy világszerte mennyi játékos számára jelentene valódi változást az anyanyelvi szinkron.</p>
+   <p><b>Minden nyelv számít. Minden játékos számít. A te hangod is számít!</b></p>
+  </div>
+  <h3>Válaszd ki a nyelved · Choose your language</h3>
+  <div class="langs">
+   <button>English<small>angol</small></button><button>Español<small>spanyol</small></button><button>Português (BR)<small>portugál</small></button><button>Deutsch<small>német</small></button><button>Français<small>francia</small></button>
+   <button>Italiano<small>olasz</small></button><button>Polski<small>lengyel</small></button><button>Türkçe<small>török</small></button><button>Русский<small>orosz</small></button><button class="on">Magyar<small>magyar</small></button>
+  </div>
+  <p class="disc">Ez egy független közösségi kezdeményezés, amely nem áll hivatalos kapcsolatban a Rockstar Games vállalattal.</p>
+ </div>
+</div>
+
+<!-- ===== 2. EGYOLDALAS FŐOLDAL ===== -->
+<div id="main"><div class="sheet">
+ <div class="fan">Független rajongói kezdeményezés · nem hivatalos Rockstar Games-oldal</div>
+ <header>
+  <div class="logo">
+   <svg width="32" height="32" viewBox="0 0 34 34"><path d="M4 6h26a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H14l-7 6v-6H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#2ec4b6"/><circle cx="17" cy="15.5" r="6.5" fill="none" stroke="#0d1321" stroke-width="2"/><path d="M10.5 15.5h13M17 9c-2.5 3.5-2.5 9.5 0 13M17 9c2.5 3.5 2.5 9.5 0 13" stroke="#0d1321" stroke-width="1.6" fill="none"/></svg>
+   GTA VI – Every Player Deserves a Voice
+  </div>
+  <div class="total"><b id="tot">128 437</b><small>támogató · 94 ország</small></div>
+  <select class="lang"><option>Magyar</option><option>English</option><option>Español</option><option>Português (BR)</option><option>Deutsch</option><option>Français</option><option>Italiano</option><option>Polski</option><option>Türkçe</option><option>Русский</option></select>
+  <button class="btn" style="padding:9px 16px" onclick="document.getElementById('vote').scrollIntoView({behavior:'smooth'})">Szavazok</button>
+ </header>
+
+ <!-- TÉRKÉP: a fő elem -->
+ <section>
+  <div class="maphint">
+   <div><h2>Honnan jönnek a támogatók?</h2><span class="muted" style="font-size:14px">Nagyíts rá: az országos számok régiókra, majd városokra bomlanak.</span></div>
+   <select class="lang"><option>Minden kívánt nyelv</option><option>Magyar</option><option>Spanyol</option><option>Portugál</option><option>Német</option></select>
+  </div>
+  <div class="mapwrap"><div id="map"></div><div class="zoomtag" id="ztag">Országok</div></div>
+  <div class="legend" style="margin-top:10px"><span style="--c:#5aa9e6">Portugál</span><span style="--c:#ef6f6c">Spanyol</span><span style="--c:#ffbf46">Német</span><span style="--c:#c9a0f0">Francia</span><span style="--c:#9bd17b">Olasz</span><span style="--c:#8f7cf6">Lengyel</span><span style="--c:#f08fc0">Török</span><span style="--c:#e0e0e0">Orosz</span><span style="--c:#2ec4b6">Magyar</span></div>
+ </section>
+
+ <!-- ÉLŐ STATISZTIKA -->
+ <section style="padding-top:0">
+  <h3>Élő statisztika <span class="live">frissítve 12 másodperce</span></h3>
+  <div class="stats">
+   <div class="card"><b>128 437</b><small>megerősített szavazat</small></div>
+   <div class="card"><b>94</b><small>ország</small></div>
+   <div class="card"><b>3 812</b><small>város</small></div>
+   <div class="card"><b>+2 341</b><small>az elmúlt 24 órában</small></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>A legtöbbet kért szinkronnyelvek</h3><div class="bars" id="bars"></div></div>
+ </section>
+
+ <!-- KÉRDŐÍV -->
+ <section id="vote" style="padding-top:0">
+  <div class="card" style="padding:22px 26px">
+   <h2>Add le a szavazatod</h2>
+   <div class="steps"><div></div><div></div><div></div><div></div></div>
+   <div class="steplbl"><span>1. Regisztráció</span><span>2. Lakóhely</span><span>3. Beszélt nyelv</span><span>4. Kívánt szinkron</span></div>
+
+   <div class="step" data-n="1">
+    <div class="field"><label>E-mail-cím</label><input class="input" value="sanyi@pelda.hu"></div>
+    <div class="field"><label>Írd be a 6 jegyű kódot, amit e-mailben küldtünk</label>
+     <div class="code"><input class="input" value="4"><input class="input" value="8"><input class="input" value="1"><input class="input" value="0"><input class="input"><input class="input"></div></div>
+    <div class="note">🔒 Jelszó nem kell. Egy e-mail-cím egy szavazatot ér, így az eredmény hiteles. Az e-mail-címed sehol nem jelenik meg, hírlevelet nem küldünk, és bármikor törölheted.</div>
+   </div>
+
+   <div class="step" data-n="2">
+    <div class="row2">
+     <div class="field"><label>Ország</label><input class="input" value="Spanyolország"></div>
+     <div class="field"><label>Város <span class="muted" style="font-weight:400">(nem kötelező)</span></label><input class="input" value="Barcelona"></div>
+    </div>
+    <div class="note">📍 Pontos címet nem kérünk. A térképen csak a város számában jelensz meg, és egy városnál csak 5 szavazat után látszik szám.</div>
+   </div>
+
+   <div class="step" data-n="3">
+    <div class="field"><label>Milyen nyelve(ke)n beszélsz?</label>
+     <div class="chips" data-multi><span class="chip on">Spanyol</span><span class="chip">Katalán</span><span class="chip on">Angol</span><span class="chip">Francia</span><span class="chip">+ további</span></div></div>
+   </div>
+
+   <div class="step" data-n="4">
+    <div class="field"><label>Milyen nyelvű szinkront szeretnél a GTA VI-hoz?</label>
+     <div class="chips" data-single><span class="chip star">★ Spanyol</span><span class="chip">Portugál (BR)</span><span class="chip">Német</span><span class="chip">Francia</span><span class="chip">Olasz</span><span class="chip">Lengyel</span><span class="chip">Török</span><span class="chip">Orosz</span><span class="chip">Magyar</span><span class="chip">Egyéb nyelv…</span></div></div>
+   </div>
+
+   <div class="step thanks" data-n="5">
+    <h2>Köszönjük! A hangod számít. 🎉</h2>
+    <p class="muted">A szavazatod Barcelonánál jelenik meg a térképen. Oszd meg, hogy minél többen legyünk!</p>
+    <div class="share" style="justify-content:center">
+     <button style="background:#5865f2">Discord</button><button style="background:#ff4500">Reddit</button><button style="background:#1877f2">Facebook</button><button style="background:#000;border:1px solid #444">X</button><button style="background:#25d366">WhatsApp</button><button style="background:var(--panel2)">🔗 Link másolása</button>
+    </div>
+   </div>
+
+   <div class="nav" id="nav"><button class="btn ghost" id="back">← Vissza</button><button class="btn" id="next">Tovább →</button></div>
+  </div>
+ </section>
+
+ <!-- NYÍLT LEVÉL -->
+ <section id="letter" style="padding-top:0">
+  <div class="letter">
+   <h3>Nyílt levél a Rockstar Gamesnek</h3>
+   <p>Kedves Rockstar Games! Játékosok vagyunk 94 országból. A GTA VI-ra évek óta várunk, és szeretnénk, ha minél többen a saját nyelvükön élhetnék át a történetet…</p>
+   <p><i>(A teljes levelet Péntek és Sanyi írja meg, ez csak helykitöltő.)</i></p>
+   <p style="margin:0">Aláírók: <b>128 437 megerősített játékos a világ minden tájáról</b> · <a href="#" style="color:#1a7d74">Teljes levél ▾</a></p>
+  </div>
+ </section>
+
+ <!-- MEGOSZTÁS -->
+ <section style="padding-top:0">
+  <h3>Terjeszd a hírt</h3>
+  <div class="share">
+   <button style="background:#5865f2">Discord</button><button style="background:#ff4500">Reddit</button><button style="background:#1877f2">Facebook</button><button style="background:#000;border:1px solid #444">X</button><button style="background:#25d366">WhatsApp</button><button style="background:var(--panel2)">🔗 Link másolása</button>
+  </div>
+ </section>
+
+ <footer>Független rajongói kezdeményezés. Nem áll kapcsolatban a Rockstar Games-szel vagy a Take-Two Interactive-val, és nem is támogatják. A Grand Theft Auto és a GTA a Take-Two Interactive védjegye.<br>Adatvédelem · Fiókom és szavazatom törlése · Rólunk</footer>
+</div></div>
+
+<script>
+const C={Portugál:"#5aa9e6",Spanyol:"#ef6f6c",Német:"#ffbf46",Francia:"#c9a0f0",Olasz:"#9bd17b",Lengyel:"#8f7cf6",Török:"#f08fc0",Orosz:"#e0e0e0",Magyar:"#2ec4b6"};
+const LANGS=[["Portugál",21.4],["Spanyol",19.8],["Német",13.1],["Francia",9.6],["Lengyel",9.2],["Török",7.7],["Orosz",7.0],["Olasz",5.3],["Magyar",4.9]];
+document.getElementById("bars").innerHTML=LANGS.map(([l,p])=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${p*4.2}%;background:${C[l]}"></i></div><span class="muted">${p}%</span></div>`).join("");
+// Kitalált mintaadatok: ország-összesítők és városok
+const COUNTRIES=[["Brazília",-12,-50,"Portugál",21804],["Mexikó",23,-102,"Spanyol",9120],["Argentína",-35,-64,"Spanyol",4310],["Spanyolország",40.2,-3.7,"Spanyol",15020],["Németország",51,10.4,"Német",17220],["Ausztria",47.5,14.5,"Német",2410],["Franciaország",46.6,2.4,"Francia",11320],["Olaszország",42.8,12.5,"Olasz",6800],["Lengyelország",52,19.4,"Lengyel",14965],["Törökország",39,35,"Török",11032],["Oroszország",56,40,"Orosz",9010],["Magyarország",47.1,19.5,"Magyar",8914],["Portugália",39.6,-8,"Portugál",2470]];
+const REGIONS=[["Európa",48.5,10,"Német",79119],["Törökország",39,35,"Török",11032],["Oroszország",56,40,"Orosz",9010],["Dél-Amerika",-15,-55,"Portugál",26114],["Mexikó",23,-102,"Spanyol",9120]];
+const CITIES=[["Barcelona",41.39,2.17,"Spanyol",1500],["Madrid",40.42,-3.7,"Spanyol",2500],["Valencia",39.47,-0.38,"Spanyol",820],["Sevilla",37.39,-5.98,"Spanyol",640],["Bilbao",43.26,-2.93,"Spanyol",310],["Budapest",47.5,19.04,"Magyar",3940],["Debrecen",47.53,21.63,"Magyar",820],["Szeged",46.25,20.15,"Magyar",610],["Pécs",46.07,18.23,"Magyar",450],["Győr",47.68,17.63,"Magyar",380],["Miskolc",48.1,20.78,"Magyar",420],["Bécs",48.21,16.37,"Német",1650],["München",48.14,11.58,"Német",2210],["Berlin",52.52,13.4,"Német",3410],["Varsó",52.23,21.01,"Lengyel",3020],["Krakkó",50.06,19.94,"Lengyel",1720],["Párizs",48.86,2.35,"Francia",3300],["Lyon",45.76,4.84,"Francia",980],["Milánó",45.46,9.19,"Olasz",1420],["Róma",41.9,12.5,"Olasz",1890],["Isztambul",41.01,28.97,"Török",4880],["Moszkva",55.75,37.62,"Orosz",3900],["Lisszabon",38.72,-9.14,"Portugál",1210],["São Paulo",-23.55,-46.63,"Portugál",6120],["Rio de Janeiro",-22.9,-43.2,"Portugál",3880],["Mexikóváros",19.43,-99.13,"Spanyol",4100],["Buenos Aires",-34.6,-58.38,"Spanyol",2650]];
+const fmt=n=>n.toLocaleString("hu").replace(/ /g," ");
+function icon(v,l,big){const s=big?Math.round(30+Math.sqrt(v)/4):Math.round(24+Math.sqrt(v)/3.2);
+ return L.divIcon({className:"",iconSize:[s,s],html:`<div class="cl" style="width:${s}px;height:${s}px;background:${C[l]}"><span>${v>=10000?(v/1000).toFixed(1).replace(".",",")+"e":fmt(v)}</span></div>`});}
+let map,layer;
+function draw(){const z=map.getZoom();if(layer)map.removeLayer(layer);layer=L.layerGroup().addTo(map);
+ const lvl=z<=3?"r":z<5?"c":"t";document.getElementById("ztag").textContent={r:"Nézet: régiók",c:"Nézet: országok",t:"Nézet: városok"}[lvl];
+ ({r:REGIONS,c:COUNTRIES,t:CITIES})[lvl].forEach(([n,a,o,l,v])=>L.marker([a,o],{icon:icon(v,l,lvl!=="t")}).bindPopup(`<b>${n}</b><br>${fmt(v)} támogató<br><span style="color:${C[l]}">■</span> ${l}: ${85+(v%11)}%<br><span style="color:#93a1bd">Angol: ${3+(v%7)}% · egyéb: ${2+(v%4)}%</span>`).addTo(layer));}
+function initMap(z,c){map=L.map("map",{scrollWheelZoom:true,worldCopyJump:true}).setView(c,z);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap",className:"dark-tiles"}).addTo(map);
+ map.on("zoomend",draw);draw();}
+// Kérdőív lépései
+let step=1;function showStep(){document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on",+s.dataset.n===step));
+ document.querySelectorAll(".steps div").forEach((d,i)=>d.classList.toggle("done",i<Math.min(step,4)));
+ document.querySelectorAll(".steplbl span").forEach((d,i)=>d.classList.toggle("on",i===step-1));
+ document.getElementById("nav").style.display=step===5?"none":"flex";document.getElementById("next").textContent=step===1?"Kód megerősítése →":step===4?"Szavazok ✓":"Tovább →";}
+document.getElementById("next").onclick=()=>{step=Math.min(5,step+1);showStep()};
+document.getElementById("back").onclick=()=>{step=Math.max(1,step-1);showStep()};
+document.querySelectorAll("[data-multi] .chip").forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+document.querySelectorAll("[data-single] .chip").forEach(c=>c.onclick=()=>{c.parentNode.querySelectorAll(".chip").forEach(x=>x.classList.remove("star"));c.classList.add("star")});
+// Nézetváltás
+const P=new URLSearchParams(location.search);
+function openMain(){document.getElementById("welcome").style.display="none";document.getElementById("main").style.display="block";
+ if(!map){const z=+(P.get("z")||(innerWidth<720?1:2));initMap(z,z>=5?[44,8]:z>=4?[46,12]:[30,5]);}}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=openMain);
+step=+(P.get("step")||1);showStep();
+if(P.get("s")==="main"){openMain();if(P.get("scroll"))setTimeout(()=>document.getElementById(P.get("scroll")).scrollIntoView(),10);}
+</script>
+</body>
+</html>

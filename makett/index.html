@@ -250,11 +250,10 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 .hpin h4{margin:18px 0 8px;color:var(--yellow);font-size:15px}.hpin ul{margin:0 0 12px;padding-left:18px;line-height:1.6;font-size:14px}
 .hpnote{color:var(--muted);font-size:12px;margin:12px 0 0}
 @media(max-width:480px){.hfoto.nagy{width:96px;height:120px;font-size:32px}.hpnev{font-size:19px}}
-.pdots{display:none}
-@media (max-width:720px){.pdots{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:1400;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(13,19,33,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
- .pdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#4a5878;cursor:pointer;transition:width .25s,background .25s}
- .pdots button.on{width:26px;background:var(--yellow)}
- #main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+.pdots{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:1400;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(13,19,33,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+.pdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#4a5878;cursor:pointer;transition:width .25s,background .25s}
+.pdots button:hover{background:#7d8db0}.pdots button.on{width:26px;background:var(--yellow)}
+#main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .hnote{color:var(--muted);font-size:12.5px;margin-top:12px}
 </style>
 </head>
@@ -466,7 +465,7 @@ document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 const PAGES=["letter","terkep","stat","vote","hangok","share"],secs=PAGES.map(id=>document.getElementById(id));
 let cur="letter";const FX="stack";
 {const d=document.createElement("nav");d.className="pdots";d.setAttribute("aria-label","Oldalak");
- d.innerHTML=PAGES.map(id=>{const a=document.querySelector(`.menu a[data-go="${id}"]`);return `<button data-go="${id}" aria-label="${a?a.textContent.trim():id}"></button>`;}).join("");
+ d.innerHTML=PAGES.map(id=>{const a=document.querySelector(`.menu a[data-go="${id}"]`);return `<button data-go="${id}" title="${a?a.textContent.trim():id}" aria-label="${a?a.textContent.trim():id}"></button>`;}).join("");
  document.getElementById("main").appendChild(d);d.querySelectorAll("button").forEach(b=>b.onclick=()=>goPage(b.dataset.go));}
 function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);cur=id;
  const oldEl=secs[from],newEl=secs[to],pg=document.getElementById("pages");

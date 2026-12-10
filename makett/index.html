@@ -262,6 +262,22 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
  header .total small{font-size:10.5px;white-space:nowrap}header .total b{font-size:19px}
  .hrow select.lang{min-width:0;flex:1 1 110px}}
 .stats b,.total b,.code,#vCountry,.bars .muted{direction:ltr;unicode-bidi:isolate}
+.wlinks{margin-top:10px;font-size:12.5px;color:var(--muted)}.wlinks a,footer a[data-j]{color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.jcorner{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:1450;background:rgba(13,19,33,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}
+.jcorner:hover{color:var(--text);border-color:var(--teal)}
+#jogi{position:fixed;inset:0;z-index:2200;background:rgba(4,7,14,.6);display:flex;align-items:center;justify-content:center;padding:14px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+#jogi.open{visibility:visible;opacity:1}
+.jpin{position:relative;width:min(720px,100%);max-height:88dvh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.jtabs{display:flex;gap:6px;overflow-x:auto;padding:14px 48px 10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.jtabs button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.jtabs button.on{border-color:var(--teal);color:var(--text);background:rgba(46,196,182,.12)}
+.jbody{overflow:auto;padding:14px 20px 20px;font-size:14px;line-height:1.6}
+.jbody h4{margin:14px 0 6px;color:var(--yellow);font-size:15px}.jbody ul{padding-left:18px;margin:6px 0}
+.jdraft{background:rgba(255,191,70,.1);border:1px solid rgba(255,191,70,.4);color:#ffd88a;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:6px}
+.jver{display:grid;grid-template-columns:62px 92px 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}.jver b{color:var(--teal)}.jver span{color:var(--muted)}
+@media(max-width:480px){.jver{grid-template-columns:52px 1fr}.jver p{grid-column:1/-1;margin:0}}
+.hcredit{display:block;font-size:10.5px;color:#6f7d99;margin-top:4px;max-width:120px;line-height:1.3}.hcredit a{color:#6f7d99}
+.hfoto img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .hnote{color:var(--muted);font-size:12.5px;margin-top:12px}
 </style>
 </head>
@@ -276,6 +292,7 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
   <div class="flags"><button data-l="en" title="English"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/gb.svg" alt=""><small>English</small></button><button data-l="es" title="Español"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/es.svg" alt=""><small>Español</small></button><button data-l="pt" title="Português (BR)"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/br.svg" alt=""><small>Português</small></button><button data-l="de" title="Deutsch"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/de.svg" alt=""><small>Deutsch</small></button><button data-l="fr" title="Français"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/fr.svg" alt=""><small>Français</small></button><button data-l="it" title="Italiano"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/it.svg" alt=""><small>Italiano</small></button><button data-l="pl" title="Polski"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/pl.svg" alt=""><small>Polski</small></button><button data-l="tr" title="Türkçe"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/tr.svg" alt=""><small>Türkçe</small></button><button data-l="ru" title="Русский"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/ru.svg" alt=""><small>Русский</small></button><button data-l="hu" title="Magyar"><img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/hu.svg" alt=""><small>Magyar</small></button></div>
 
   <p class="disc" style="margin-top:26px">Fan-made · Independent community initiative · Not affiliated with Rockstar Games</p>
+  <p class="wlinks"><a data-j="asz">Terms</a> · <a data-j="adat">Privacy</a> · <a data-j="suti">Cookies</a> · <a data-j="imp">Imprint</a> · <a data-j="ver">Versions</a></p>
  </div>
 </div>
 
@@ -427,10 +444,15 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
  </section>
 
  </div>
- <footer>Független rajongói kezdeményezés. Nem áll kapcsolatban a Rockstar Games-szel vagy a Take-Two Interactive-val, és nem is támogatják. A Grand Theft Auto és a GTA a Take-Two Interactive védjegye.<br>Adatvédelem · Fiókom és szavazatom törlése · Rólunk</footer>
+ <footer>Független rajongói kezdeményezés. Nem áll kapcsolatban a Rockstar Games-szel vagy a Take-Two Interactive-val, és nem is támogatják. A Grand Theft Auto és a GTA a Take-Two Interactive védjegye.<br><a data-j="adat">Adatvédelem</a> · <a data-j="adat">Fiókom és szavazatom törlése</a> · <a data-j="imp">Rólunk</a></footer>
 </div></div>
 
-<script src="forditas.js?v=32"></script>
+<button class="jcorner" id="jcorner" data-j="ver"></button>
+<div id="jogi"><div class="jpin"><button class="hx" id="jx" aria-label="✕">✕</button><div class="jtabs" id="jtabs"></div><div class="jbody" id="jbody"></div></div></div>
+<script src="forditas.js?v=33"></script>
+<script src="jogi.js?v=33"></script>
+<script src="fotok.js?v=33"></script>
+<script src="szerepek.js?v=33"></script>
 <script>
 const TR=window.TR_DATA||{}; // fordítások: TR[nyelv][magyar eredeti]
 const UIL=()=>(document.documentElement.lang||"hu");
@@ -517,29 +539,32 @@ const HANGOK=[{"l": "Angol (az eredeti GTA VI-szereplők)", "p": [{"n": "Dylan R
  const fbar=document.getElementById("hangFlags");
  const drawFlags=()=>{fbar.innerHTML=HANGOK.map((h,i)=>`<button data-i="${i}" title="${esc(h.l)}"><img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"><small>${esc(lnev(LC[i],UIL()))}</small></button>`).join("");
  fbar.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.value=b.dataset.i;sel.dataset.kezi=1;show();});};
- const nev=n=>n.replace(/ \(nő\)$/,""), mono=n=>nev(n).replace(/\s*\(.*\)/,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ const nev=n=>n.replace(/ \(nő\)$/,"").replace(/, nő\)/,")"), mono=n=>nev(n).replace(/\s*\(.*\)/,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ const slug=n=>nev(n).replace(/\s*\(.*\)/,"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9-￿]+/g,"-").replace(/^-|-$/g,"");
  const szerepek=r=>r.split(/;\s*/).map(t=>t.trim()).filter(Boolean);
  const LC=["en","es-ES","es-419","pt-BR","de","fr","it","pl","tr","ru","hu","zh","ja","ko","ar","hi","id","vi","th","fil","fa","he","nl","sv","nb","da","fi","cs","sk","sl","ro","uk","hr","sr","bg","el","lt","lv","et"];
  const base=c=>c.split("-")[0];
  const cap=t=>t?t.charAt(0).toLocaleUpperCase()+t.slice(1):t;
  const lnev=(c,inLang)=>{try{return cap(new Intl.DisplayNames([inLang],{type:"language"}).of(c));}catch(e){return c;}};
  const masik=i=>base(UIL())!==base(LC[i]); // kell-e zárójeles sor a belépési nyelven
- const huSor=i=>base(UIL())==="hu"; // a szerepek egyelőre magyarul vannak meg a belépési nyelven
+ const huSor=i=>base(UIL())==="hu";
+ {let n=0;HANGOK.forEach(h=>h.p.forEach(x=>{x.ix=n++;}));}
+ const uiSz=x=>{const k=base(UIL());if(k==="hu")return x.r;const a=(window.SZEREP_TR||{})[k];return a?a[x.ix]:null;}; // a szerep a belépési nyelven
  const RTL=["ar","fa","he"];
  const show=()=>{const i=+sel.value,h=HANGOK[i];
   fbar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
   const on=fbar.querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
   document.getElementById("hangCim").innerHTML=`<img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"> <span${RTL.includes(LC[i])?' dir="rtl"':''}>${esc(lnev(LC[i],LC[i]))}</span>${masik(i)?` <small class="hcimf">(${esc(i===0&&huSor(i)?h.l.replace("(","– ").replace(")",""):lnev(LC[i],UIL()))})</small>`:""}`;
-  list.innerHTML=h.p.map((x,k)=>`<button class="hpill" data-k="${k}"><span class="hname">${esc(nev(x.n))}</span><span class="hrole"><span${RTL.includes(LC[i])?' dir="rtl"':''}>${esc(szerepek(x.rn||x.r)[0])}</span>${x.rn&&masik(i)&&huSor(i)?`<em>(${esc(szerepek(x.r)[0])})</em>`:""}</span><span class="hnyil">›</span></button>`).join("");
+  list.innerHTML=h.p.map((x,k)=>`<button class="hpill" data-k="${k}"><span class="hname">${esc(nev(x.n))}</span><span class="hrole"><span${RTL.includes(LC[i])?' dir="rtl"':''}>${esc(szerepek(x.rn||x.r)[0])}</span>${masik(i)&&uiSz(x)?`<em>(${esc(szerepek(uiSz(x))[0])})</em>`:""}</span><span class="hnyil">›</span></button>`).join("");
   list.querySelectorAll(".hpill").forEach(c=>c.onclick=()=>profil(i,+c.dataset.k));};
  const pm=document.body.appendChild(Object.assign(document.createElement("div"),{id:"hprofil",innerHTML:'<div class="hpin"></div>'}));
  const profil=(i,k)=>{const h=HANGOK[i],x=h.p[k],sz=szerepek(x.r),eng=i===0;
   const lang=lnev(LC[i],UIL());
-  const leir=eng?t("A Grand Theft Auto VI eredeti, angol nyelvű szereplője."):t("{lang} szinkronszínész. Hangja ismerős lehet innen: {x}.",{lang,x:(huSor(i)?sz[0].replace(/ állandó.*$/,""):szerepek(x.rn||x.r)[0])});
+  const leir=eng?t("A Grand Theft Auto VI eredeti, angol nyelvű szereplője."):t("{lang} szinkronszínész. Hangja ismerős lehet innen: {x}.",{lang,x:(huSor(i)?sz[0].replace(/ állandó.*$/,""):(uiSz(x)?szerepek(uiSz(x))[0]:szerepek(x.rn||x.r)[0]))});
   pm.querySelector(".hpin").innerHTML=`<button class="hx" aria-label="Bezárás">✕</button>
-   <div class="hptop"><div class="hfoto nagy">${esc(mono(x.n))}</div>
+   <div class="hptop"><div>${(window.FOTOK||{})[x.n]?`<div class="hfoto nagy"><img src="${FOTOK[x.n].u}" alt="${esc(nev(x.n))}" loading="lazy"></div><span class="hcredit">${esc(FOTOK[x.n].a||"Wikimedia Commons")} · <a href="${FOTOK[x.n].p}" target="_blank" rel="noopener">${esc(FOTOK[x.n].l)}</a></span>`:`<div class="hfoto nagy"><img src="kepek/szineszek/${slug(x.n)}.jpg" alt="" onerror="this.replaceWith(document.createTextNode('${esc(mono(x.n))}'))"></div>`}</div>
     <div class="hpfej"><div class="hpnev">${esc(nev(x.n))}</div><div class="hpsub"><img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"> ${eng?t("Színész · GTA VI"):t("Szinkronszínész")+" · "+esc(lang)}</div><p class="hpleir">${esc(leir)}</p></div></div>
-   <h4>${t(eng?"Szerepe a GTA VI-ban":"Ismert szinkronszerepei")}</h4><ul>${szerepek(x.rn||x.r).map((t,q)=>`<li><span${RTL.includes(LC[i])?' dir="rtl"':''}>${esc(t)}</span>${x.rn&&masik(i)&&huSor(i)&&sz[q]?`<em>(${esc(sz[q])})</em>`:""}</li>`).join("")}</ul>
+   <h4>${t(eng?"Szerepe a GTA VI-ban":"Ismert szinkronszerepei")}</h4><ul>${szerepek(x.rn||x.r).map((t,q)=>`<li><span${RTL.includes(LC[i])?' dir="rtl"':''}>${esc(t)}</span>${masik(i)&&uiSz(x)&&szerepek(uiSz(x))[q]?`<em>(${esc(szerepek(uiSz(x))[q])})</em>`:""}</li>`).join("")}</ul>
    ${x.s?`<a class="hsrc" href="${encodeURI(decodeURI(x.s))}" target="_blank" rel="noopener">${t("forrás ↗")}</a>`:""}
    <p class="hpnote">${t("Nem ajánlás, csak példa. A színészt nem kerestük meg, és nem áll kapcsolatban a kampánnyal.")}</p>`;
   pm.classList.add("open");pm.querySelector(".hx").onclick=()=>pm.classList.remove("open");};
@@ -609,6 +634,23 @@ if(P.get("freeze")){const st=document.createElement("style");st.textContent=".pa
 if(P.get("nx"))setTimeout(()=>{goPage(PAGES[+P.get("nx")]);},1500);
 {const k0=P.get("lang")||(navigator.language||"en").slice(0,2);if(P.get("paper"))openPaper(k0);if(P.get("read")){openPaper(k0);setTimeout(()=>{pinner.scrollTop=1e5;},400);}}
 
+
+// Jogi dokumentumok + verziótörténet (jobb alsó sarok, lábléc, nyitólap)
+{const J=window.JOGI,jm=document.getElementById("jogi"),tabs=["ver","asz","adat","suti","imp","forr"];
+ const D=()=>J.docs[UIL()==="hu"?"hu":"en"];let akt="ver";
+ const rajz=()=>{const d=D(),k=UIL()==="hu"?"hu":"en";
+  document.getElementById("jtabs").innerHTML=tabs.map(x=>`<button data-t="${x}" class="${x===akt?"on":""}">${d.cim[x]}</button>`).join("");
+  document.getElementById("jtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{akt=b.dataset.t;rajz();});
+  const note=(UIL()!=="hu"&&UIL()!=="en")?'<p class="jdraft" style="background:none;border-color:var(--line);color:var(--muted)">English version · other languages coming soon.</p>':"";
+  document.getElementById("jbody").innerHTML=note+(akt==="ver"?J.verziok.map(v=>`<div class="jver"><b>v${v[0]}</b><span>${v[1]}</span><p style="margin:0">${v[2][k]}</p></div>`).join(""):`<p class="jdraft">${d.tervezet}</p>`+d[akt]+`<p style="color:var(--muted);font-size:12px;margin-top:14px">v${J.ver} · ${J.hataly}</p>`);
+  document.getElementById("jbody").scrollTop=0;const on=document.querySelector("#jtabs .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});};
+ window.openJogi=x=>{akt=x||"ver";rajz();jm.classList.add("open");};
+ document.getElementById("jx").onclick=()=>jm.classList.remove("open");
+ jm.onclick=e=>{if(e.target===jm)jm.classList.remove("open");};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")jm.classList.remove("open");});
+ document.addEventListener("click",e=>{const a=e.target.closest("[data-j]");if(a){e.preventDefault();openJogi(a.dataset.j);}});
+ const jc=document.getElementById("jcorner");window.jcornerTxt=()=>{jc.textContent=`v${J.ver} · ${UIL()==="hu"?"Info":"Info"}`;};jcornerTxt();
+ if(P.get("jogi"))setTimeout(()=>openJogi(P.get("jogi")),900);}
 step=+(P.get("step")||1);showStep();
 if(P.get("dump")){const o=[...new Set([...document.querySelectorAll(SEL)].map(el=>el.dataset.hu!==undefined?el.dataset.hu:el.innerHTML))];const pre=document.createElement("pre");pre.id="dump";pre.textContent=JSON.stringify(o);document.body.appendChild(pre);}
 if(P.get("s")==="main"){if(P.get("ui")){document.documentElement.lang=P.get("ui");const ul=document.getElementById("uiLang");if(ul)ul.value=P.get("ui");if(window.hangNyelv)hangNyelv(P.get("ui"));}openMain();if(P.get("scroll"))goPage(P.get("scroll"),true);}

@@ -379,7 +379,7 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
   <div class="hwarn">⚠️ <b>Ez nem ajánlás, csak példa.</b> Az itt felsorolt színészeket nem kerestük meg, nem állnak kapcsolatban a kampánnyal, és nem nyilatkoztak róla. A nevek nyilvános forrásokból származnak, minden név mellett ott a forrás.</div>
   <select id="hangLang" class="hsel"></select>
   <div id="hangList" class="hlist"></div>
-  <p class="hnote">A videókat a hivatalos csatornák (a színészek, stúdiók, kiadók, tévék) töltötték fel, mi csak beágyazzuk őket. A lejátszó csak kattintásra töltődik be.</p>
+  <p class="hnote">Reklámmentes oldal: hangmintát csak a színész engedélyével, saját, reklám nélküli lejátszóval teszünk ki.</p>
  </section>
  <section id="share" style="padding-top:0">
   <h3>Terjeszd a hírt</h3>
@@ -455,7 +455,8 @@ const HANGOK=[{"l": "Angol (az eredeti GTA VI-szereplők)", "p": [{"n": "Dylan R
 {const sel=document.getElementById("hangLang"),list=document.getElementById("hangList");
  sel.innerHTML=HANGOK.map((h,i)=>`<option value="${i}">${h.l}</option>`).join("");
  const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
- const show=()=>{const h=HANGOK[+sel.value];list.innerHTML=h.p.map(x=>{const v=VIDEOK[x.n];return `<div class="hcard"><div class="hname">${esc(x.n)}</div><div class="hrole">${esc(x.r)}</div>${v?`<div class="hvid" data-id="${v.id}"><button class="hplay">▶ Meghallgatom</button><small>Videó: ${esc(v.ch)} (YouTube)</small></div>`:""}<div class="hfoot">${x.s?`<a class="hsrc" href="${encodeURI(decodeURI(x.s))}" target="_blank" rel="noopener">forrás ↗</a>`:""}</div></div>`;}).join("");
+ const VIDEO_BE=false; // YouTube-reklám miatt kikapcsolva; később engedélyes, saját hangminták
+ const show=()=>{const h=HANGOK[+sel.value];list.innerHTML=h.p.map(x=>{const v=VIDEO_BE&&VIDEOK[x.n];return `<div class="hcard"><div class="hname">${esc(x.n)}</div><div class="hrole">${esc(x.r)}</div>${v?`<div class="hvid" data-id="${v.id}"><button class="hplay">▶ Meghallgatom</button><small>Videó: ${esc(v.ch)} (YouTube)</small></div>`:""}<div class="hfoot">${x.s?`<a class="hsrc" href="${encodeURI(decodeURI(x.s))}" target="_blank" rel="noopener">forrás ↗</a>`:""}</div></div>`;}).join("");
   list.querySelectorAll(".hplay").forEach(b=>b.onclick=()=>{const d=b.parentNode;d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.dataset.id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;});};
  sel.onchange=()=>{sel.dataset.kezi=1;show();};
  const HK={"en": "Angol", "es": "Spanyol (Spanyolország)", "pt": "Brazil portugál", "de": "Német", "fr": "Francia", "it": "Olasz", "pl": "Lengyel", "tr": "Török", "ru": "Orosz", "hu": "Magyar", "zh": "Kínai", "ja": "Japán", "ko": "Koreai", "ar": "Arab", "hi": "Hindi", "id": "Indonéz", "vi": "Vietnámi", "th": "Thai", "fil": "Filippínó", "fa": "Perzsa", "he": "Héber", "nl": "Holland", "sv": "Svéd", "no": "Norvég", "da": "Dán", "fi": "Finn", "cs": "Cseh", "sk": "Szlovák", "sl": "Szlovén", "ro": "Román", "uk": "Ukrán", "hr": "Horvát", "sr": "Szerb", "bg": "Bolgár", "el": "Görög", "lt": "Litván", "lv": "Lett", "et": "Észt"};

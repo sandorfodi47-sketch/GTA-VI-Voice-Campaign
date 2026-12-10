@@ -251,8 +251,8 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 .hpnote{color:var(--muted);font-size:12px;margin:12px 0 0}
 @media(max-width:480px){.hfoto.nagy{width:96px;height:120px;font-size:32px}.hpnev{font-size:19px}}
 .pdots{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:1400;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:rgba(13,19,33,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
-.pdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#4a5878;cursor:pointer;transition:width .25s,background .25s}
-.pdots button:hover{background:#7d8db0}.pdots button.on{width:26px;background:var(--yellow)}
+.pdots{pointer-events:none}.pdots i{display:block;width:10px;height:10px;border-radius:999px;background:#4a5878;transition:width .25s,background .25s}
+.pdots i.on{width:26px;background:var(--yellow)}
 #main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .hnote{color:var(--muted);font-size:12.5px;margin-top:12px}
 </style>
@@ -464,9 +464,9 @@ document.getElementById("burger").onclick=()=>menu.classList.toggle("open");
 // Lapozós nézet: egyszerre egy lap látszik, a menü vált köztük
 const PAGES=["letter","terkep","stat","vote","hangok","share"],secs=PAGES.map(id=>document.getElementById(id));
 let cur="letter";const FX="stack";
-{const d=document.createElement("nav");d.className="pdots";d.setAttribute("aria-label","Oldalak");
- d.innerHTML=PAGES.map(id=>{const a=document.querySelector(`.menu a[data-go="${id}"]`);return `<button data-go="${id}" title="${a?a.textContent.trim():id}" aria-label="${a?a.textContent.trim():id}"></button>`;}).join("");
- document.getElementById("main").appendChild(d);d.querySelectorAll("button").forEach(b=>b.onclick=()=>goPage(b.dataset.go));}
+{const d=document.createElement("nav");d.className="pdots";d.setAttribute("aria-hidden","true");
+ d.innerHTML=PAGES.map(id=>{const a=document.querySelector(`.menu a[data-go="${id}"]`);return `<i data-go="${id}"></i>`;}).join("");
+ document.getElementById("main").appendChild(d);}
 function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);cur=id;
  const oldEl=secs[from],newEl=secs[to],pg=document.getElementById("pages");
  secs.forEach(sc=>{sc.classList.remove("fx-in","fx-out");if(sc!==newEl&&!(sc===oldEl&&!instant&&from!==to))sc.hidden=true;});
@@ -475,7 +475,7 @@ function goPage(id,instant){const from=PAGES.indexOf(cur),to=PAGES.indexOf(id);c
   void newEl.offsetWidth;oldEl.classList.add("fx-out");newEl.classList.add("fx-in");
   clearTimeout(goPage.t);if(!new URLSearchParams(location.search).get("freeze"))goPage.t=setTimeout(()=>{oldEl.hidden=true;oldEl.classList.remove("fx-out");newEl.classList.remove("fx-in");pg.classList.remove("anim");},700);}
  document.querySelectorAll(".menu a").forEach(a=>a.classList.toggle("on",a.dataset.go===id));
- document.querySelectorAll(".pdots button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
+ document.querySelectorAll(".pdots i").forEach(b=>b.classList.toggle("on",b.dataset.go===id));
  if(!instant)scrollTo({top:0});
  if(id==="terkep"&&map)setTimeout(()=>map.invalidateSize(),30);}
 document.querySelectorAll("#main [data-go]").forEach(a=>a.onclick=ev=>{ev.preventDefault();menu.classList.remove("open");goPage(a.dataset.go);});

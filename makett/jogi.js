@@ -1,9 +1,10 @@
 // Jogi dokumentumok és verziótörténet (TERVEZET – élesítés előtt adatvédelmi szakemberrel átnézetni)
 // [Szögletes zárójel] = a tulajdonosoknak kell kitölteni.
 window.JOGI={
-ver:"0.33",
+ver:"0.34",
 hataly:"2026-12-10",
 verziok:[
+["0.34","2026-12-10",{hu:"A jogi dokumentumok és a verziótörténet mind a 38 nyelven; nyelvválasztó zászló a jogi ablak jobb felső sarkában.",en:"Legal documents and version history in all 38 languages; flag language picker in the top-right corner of the legal window."}],
 ["0.33","2026-12-10",{hu:"Jogi dokumentumok (feltételek, adatvédelem, sütik, impresszum), verziótörténet a jobb alsó sarokban; szinkronszínész-fotók a Wikimedia Commonsról; szerepek fordítása minden belépési nyelvre.",en:"Legal documents (terms, privacy, cookies, imprint), version history in the bottom-right corner; voice actor photos from Wikimedia Commons; roles translated into every entry language."}],
 ["0.32","2026-12-10",{hu:"A teljes főoldal 38 nyelven; nyelv- és országnevek automatikusan; iPhone 17 / 17 Pro finomítás.",en:"The whole main page in 38 languages; language and country names automatic; iPhone 17 / 17 Pro tuning."}],
 ["0.31","2026-12-10",{hu:"Szinkronhangok: nyelvnév és szerepek az adott nyelven, alatta a belépési nyelven.",en:"Voices: language name and roles in that language, with the entry language below."}],

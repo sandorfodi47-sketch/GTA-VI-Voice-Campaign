@@ -264,11 +264,14 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 .stats b,.total b,.code,#vCountry,.bars .muted{direction:ltr;unicode-bidi:isolate}
 .wlinks{margin-top:10px;font-size:12.5px;color:var(--muted)}.wlinks a,footer a[data-j]{color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .jcorner{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:1450;background:rgba(13,19,33,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer}
+@media(max-width:600px){.jinfo{display:none}.jcorner{padding:6px 10px}}
 .jcorner:hover{color:var(--text);border-color:var(--teal)}
 #jogi{position:fixed;inset:0;z-index:2200;background:rgba(4,7,14,.6);display:flex;align-items:center;justify-content:center;padding:14px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 #jogi.open{visibility:visible;opacity:1}
 .jpin{position:relative;width:min(720px,100%);max-height:88dvh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.jtabs{display:flex;gap:6px;overflow-x:auto;padding:14px 48px 10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.jhead{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.jtabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.jtabs::-webkit-scrollbar{display:none}
+.jx{flex:0 0 auto;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 6px}.jx:hover{color:var(--text)}
 .jtabs button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
 .jtabs button.on{border-color:var(--teal);color:var(--text);background:rgba(46,196,182,.12)}
 .jbody{overflow:auto;padding:14px 20px 20px;font-size:14px;line-height:1.6}
@@ -278,6 +281,13 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 @media(max-width:480px){.jver{grid-template-columns:52px 1fr}.jver p{grid-column:1/-1;margin:0}}
 .hcredit{display:block;font-size:10.5px;color:#6f7d99;margin-top:4px;max-width:120px;line-height:1.3}.hcredit a{color:#6f7d99}
 .hfoto img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.jflag{flex:0 0 auto;width:44px;height:34px;padding:4px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}
+.jflag img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}.jflag:hover{border-color:var(--teal)}
+.jlangs{display:none;position:absolute;inset:58px 0 0 0;z-index:3;background:var(--panel);border-radius:0 0 18px 18px;overflow:auto;padding:16px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:12px 6px}
+.jlangs.open{display:flex}
+.jlangs button{width:72px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:1px solid transparent;border-radius:10px;padding:6px 2px;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer}
+.jlangs button img{width:44px;height:33px;object-fit:cover;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.jlangs button:hover,.jlangs button.on{border-color:var(--teal);color:var(--text)}
 .hnote{color:var(--muted);font-size:12.5px;margin-top:12px}
 </style>
 </head>
@@ -448,9 +458,10 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 </div></div>
 
 <button class="jcorner" id="jcorner" data-j="ver"></button>
-<div id="jogi"><div class="jpin"><button class="hx" id="jx" aria-label="✕">✕</button><div class="jtabs" id="jtabs"></div><div class="jbody" id="jbody"></div></div></div>
+<div id="jogi"><div class="jpin"><div class="jhead"><div class="jtabs" id="jtabs"></div><button class="jflag" id="jflag" aria-label="Language"></button><button class="jx" id="jx" aria-label="✕">✕</button></div><div class="jlangs" id="jlangs"></div><div class="jbody" id="jbody"></div></div></div>
 <script src="forditas.js?v=33"></script>
-<script src="jogi.js?v=33"></script>
+<script src="jogi.js?v=34"></script>
+<script src="jogi_tr.js?v=34"></script>
 <script src="fotok.js?v=33"></script>
 <script src="szerepek.js?v=33"></script>
 <script>
@@ -637,19 +648,25 @@ if(P.get("nx"))setTimeout(()=>{goPage(PAGES[+P.get("nx")]);},1500);
 
 // Jogi dokumentumok + verziótörténet (jobb alsó sarok, lábléc, nyitólap)
 {const J=window.JOGI,jm=document.getElementById("jogi"),tabs=["ver","asz","adat","suti","imp","forr"];
- const D=()=>J.docs[UIL()==="hu"?"hu":"en"];let akt="ver";
- const rajz=()=>{const d=D(),k=UIL()==="hu"?"hu":"en";
+ const FU=c=>`https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${c}.svg`;
+ if(window.JOGI_TR)for(const L in JOGI_TR){const o=JOGI_TR[L];J.docs[L]=o;const off=J.verziok.length-(o.ver||[]).length;(o.ver||[]).forEach((t,i)=>{if(J.verziok[i+off])J.verziok[i+off][2][L]=t;});}
+ let jl=null;const JL=()=>{if(jl)return jl;const fo=document.getElementById("main").style.display==="block";const k=fo?UIL():(navigator.language||"en").slice(0,2).replace("tl","fil").replace("nb","no");return J.docs[k]?k:"en";};
+ const D=()=>J.docs[JL()]||J.docs.en;let akt="ver";
+ const jlangs=document.getElementById("jlangs"),jflag=document.getElementById("jflag");
+ jflag.onclick=()=>{jlangs.innerHTML=ALL.map(a=>`<button data-l="${a[0]}" class="${a[0]===JL()?"on":""}"><img src="${FU(a[3])}" alt=""><span>${a[1]}</span></button>`).join("");
+  jlangs.querySelectorAll("button").forEach(b=>b.onclick=()=>{jl=b.dataset.l;jlangs.classList.remove("open");rajz();});jlangs.classList.toggle("open");};
+ const rajz=()=>{const d=D(),k=JL(),meta=ALL.find(a=>a[0]===k)||ALL[0];jflag.innerHTML=`<img src="${FU(meta[3])}" alt="${meta[1]}">`;document.getElementById("jbody").dir=["ar","fa","he"].includes(k)?"rtl":"ltr";
   document.getElementById("jtabs").innerHTML=tabs.map(x=>`<button data-t="${x}" class="${x===akt?"on":""}">${d.cim[x]}</button>`).join("");
   document.getElementById("jtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{akt=b.dataset.t;rajz();});
-  const note=(UIL()!=="hu"&&UIL()!=="en")?'<p class="jdraft" style="background:none;border-color:var(--line);color:var(--muted)">English version · other languages coming soon.</p>':"";
-  document.getElementById("jbody").innerHTML=note+(akt==="ver"?J.verziok.map(v=>`<div class="jver"><b>v${v[0]}</b><span>${v[1]}</span><p style="margin:0">${v[2][k]}</p></div>`).join(""):`<p class="jdraft">${d.tervezet}</p>`+d[akt]+`<p style="color:var(--muted);font-size:12px;margin-top:14px">v${J.ver} · ${J.hataly}</p>`);
+  const note="";
+  document.getElementById("jbody").innerHTML=note+(akt==="ver"?J.verziok.map(v=>`<div class="jver"><b>v${v[0]}</b><span>${v[1]}</span><p style="margin:0">${v[2][k]||v[2].en}</p></div>`).join(""):`<p class="jdraft">${d.tervezet}</p>`+d[akt]+`<p style="color:var(--muted);font-size:12px;margin-top:14px">v${J.ver} · ${J.hataly}</p>`);
   document.getElementById("jbody").scrollTop=0;const on=document.querySelector("#jtabs .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});};
- window.openJogi=x=>{akt=x||"ver";rajz();jm.classList.add("open");};
+ window.openJogi=x=>{akt=x||"ver";jl=null;jlangs.classList.remove("open");rajz();jm.classList.add("open");};
  document.getElementById("jx").onclick=()=>jm.classList.remove("open");
  jm.onclick=e=>{if(e.target===jm)jm.classList.remove("open");};
  document.addEventListener("keydown",e=>{if(e.key==="Escape")jm.classList.remove("open");});
  document.addEventListener("click",e=>{const a=e.target.closest("[data-j]");if(a){e.preventDefault();openJogi(a.dataset.j);}});
- const jc=document.getElementById("jcorner");window.jcornerTxt=()=>{jc.textContent=`v${J.ver} · ${UIL()==="hu"?"Info":"Info"}`;};jcornerTxt();
+ const jc=document.getElementById("jcorner");window.jcornerTxt=()=>{jc.innerHTML=`v${J.ver}<span class="jinfo"> · Info</span>`;};jcornerTxt();
  if(P.get("jogi"))setTimeout(()=>openJogi(P.get("jogi")),900);}
 step=+(P.get("step")||1);showStep();
 if(P.get("dump")){const o=[...new Set([...document.querySelectorAll(SEL)].map(el=>el.dataset.hu!==undefined?el.dataset.hu:el.innerHTML))];const pre=document.createElement("pre");pre.id="dump";pre.textContent=JSON.stringify(o);document.body.appendChild(pre);}

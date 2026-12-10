@@ -224,6 +224,32 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
 .hvid{display:flex;flex-direction:column;gap:4px}.hvid small{color:var(--muted);font-size:11.5px}
 .hplay{align-self:flex-start;background:rgba(46,196,182,.12);border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .hvid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+#hangok{min-width:0;max-width:100%;overflow:hidden}.hflags{max-width:100%;display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px;scrollbar-width:thin}
+.hflags button{flex:0 0 auto;width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;color:var(--muted);font:inherit;cursor:pointer}
+.hflags button .fi{width:34px;height:25px;border-radius:4px;object-fit:cover}
+.hflags button small{font-size:11px;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px}
+.hflags button.on{border-color:var(--teal);color:var(--text);background:rgba(46,196,182,.12)}
+.hcim{margin:6px 0 12px 2px;font-size:17px;display:flex;align-items:center;gap:8px}.hcim .fi{width:26px;height:18px;border-radius:3px}
+.hfoto{flex:0 0 auto;border-radius:10px;background:linear-gradient(160deg,#2a3550,#141b2b);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:#8fa3c8}
+.hfoto.nagy{width:120px;height:150px;font-size:40px}
+.hlist{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.hpill{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:13px 22px;color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.hpill:hover{border-color:var(--teal);background:var(--panel2)}
+.hpill .hname{flex:0 0 auto;font-weight:700;font-size:15.5px}
+.hpill .hrole{flex:1;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hnyil{color:var(--teal);font-size:22px;line-height:1}
+@media(max-width:600px){.hpill{flex-wrap:wrap;gap:2px 10px;padding:11px 18px;border-radius:22px}.hpill .hname{flex:1}.hpill .hrole{order:3;flex-basis:100%}}
+#hprofil{position:fixed;inset:0;z-index:2100;background:rgba(4,7,14,.6);display:flex;align-items:center;justify-content:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+#hprofil.open{visibility:visible;opacity:1}
+.hpin{position:relative;width:min(460px,100%);max-height:88dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.hx{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.hptop{display:flex;gap:16px;align-items:flex-start}.hpfej{min-width:0;flex:1}
+.hpnev{font-size:21px;font-weight:800;color:var(--yellow);padding-right:20px}
+.hpsub{color:var(--teal);font-size:14px;margin:4px 0 8px;display:flex;align-items:center;gap:6px}.hpsub .fi{width:20px;height:14px;border-radius:2px}
+.hpleir{margin:0;font-size:14px;line-height:1.5;color:var(--text)}
+.hpin h4{margin:18px 0 8px;color:var(--yellow);font-size:15px}.hpin ul{margin:0 0 12px;padding-left:18px;line-height:1.6;font-size:14px}
+.hpnote{color:var(--muted);font-size:12px;margin:12px 0 0}
+@media(max-width:480px){.hfoto.nagy{width:96px;height:120px;font-size:32px}.hpnev{font-size:19px}}
 .hnote{color:var(--muted);font-size:12.5px;margin-top:12px}
 </style>
 </head>
@@ -377,7 +403,9 @@ section.in-r{animation:inR .35s ease}section.in-l{animation:inL .35s ease}
   <h2 style="margin:0 0 6px">Minden nyelven vannak nagyszerű hangok 🎙️</h2>
   <p class="sub" style="margin:0 0 12px">Néhány példa nyelvenként arra, milyen kiváló szinkronszínészek dolgoznak világszerte. Rajtuk kívül még nagyon sokan mások is vannak, ez a lista csak ízelítő.</p>
   <div class="hwarn">⚠️ <b>Ez nem ajánlás, csak példa.</b> Az itt felsorolt színészeket nem kerestük meg, nem állnak kapcsolatban a kampánnyal, és nem nyilatkoztak róla. A nevek nyilvános forrásokból származnak, minden név mellett ott a forrás.</div>
-  <select id="hangLang" class="hsel"></select>
+  <select id="hangLang" class="hsel" hidden></select>
+  <div id="hangFlags" class="hflags"></div>
+  <h3 id="hangCim" class="hcim"></h3>
   <div id="hangList" class="hlist"></div>
   <p class="hnote">Reklámmentes oldal: hangmintát csak a színész engedélyével, saját, reklám nélküli lejátszóval teszünk ki.</p>
  </section>
@@ -456,9 +484,33 @@ const HANGOK=[{"l": "Angol (az eredeti GTA VI-szereplők)", "p": [{"n": "Dylan R
  sel.innerHTML=HANGOK.map((h,i)=>`<option value="${i}">${h.l}</option>`).join("");
  const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
  const VIDEO_BE=false; // YouTube-reklám miatt kikapcsolva; később engedélyes, saját hangminták
- const show=()=>{const h=HANGOK[+sel.value];list.innerHTML=h.p.map(x=>{const v=VIDEO_BE&&VIDEOK[x.n];return `<div class="hcard"><div class="hname">${esc(x.n)}</div><div class="hrole">${esc(x.r)}</div>${v?`<div class="hvid" data-id="${v.id}"><button class="hplay">▶ Meghallgatom</button><small>Videó: ${esc(v.ch)} (YouTube)</small></div>`:""}<div class="hfoot">${x.s?`<a class="hsrc" href="${encodeURI(decodeURI(x.s))}" target="_blank" rel="noopener">forrás ↗</a>`:""}</div></div>`;}).join("");
-  list.querySelectorAll(".hplay").forEach(b=>b.onclick=()=>{const d=b.parentNode;d.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.dataset.id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;});};
+ const FL=["gb","es","mx","br","de","fr","it","pl","tr","ru","hu","cn","jp","kr","sa","in","id","vn","th","ph","ir","il","nl","se","no","dk","fi","cz","sk","si","ro","ua","hr","rs","bg","gr","lt","lv","ee"];
+ const fbar=document.getElementById("hangFlags");
+ fbar.innerHTML=HANGOK.map((h,i)=>`<button data-i="${i}" title="${esc(h.l)}"><img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"><small>${esc(/Latin/.test(h.l)?"Latin-Am.":h.l.replace(/ \(.*\)/,"").replace("Brazil portugál","Brazil"))}</small></button>`).join("");
+ fbar.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.value=b.dataset.i;sel.dataset.kezi=1;show();});
+ const nev=n=>n.replace(/ \(nő\)$/,""), mono=n=>nev(n).split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+ const szerepek=r=>r.split(/;\s*/).map(t=>t.trim()).filter(Boolean);
+ const show=()=>{const i=+sel.value,h=HANGOK[i];
+  fbar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+  const on=fbar.querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+  document.getElementById("hangCim").innerHTML=`<img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"> ${esc(h.l)}`;
+  list.innerHTML=h.p.map((x,k)=>`<button class="hpill" data-k="${k}"><span class="hname">${esc(nev(x.n))}</span><span class="hrole">${esc(szerepek(x.r)[0])}</span><span class="hnyil">›</span></button>`).join("");
+  list.querySelectorAll(".hpill").forEach(c=>c.onclick=()=>profil(i,+c.dataset.k));};
+ const pm=document.body.appendChild(Object.assign(document.createElement("div"),{id:"hprofil",innerHTML:'<div class="hpin"></div>'}));
+ const profil=(i,k)=>{const h=HANGOK[i],x=h.p[k],sz=szerepek(x.r),eng=i===0;
+  const lang=h.l.replace(/ \(.*\)/,"").toLowerCase();
+  const leir=eng?`A Grand Theft Auto VI eredeti, angol nyelvű szereplője.`:`${h.l.replace(/ \(.*\)/,"")} szinkronszínész. Hangja ismerős lehet ${sz.length>1?"többek között ":""}innen: ${sz[0].replace(/ állandó.*$/,"")}.`;
+  pm.querySelector(".hpin").innerHTML=`<button class="hx" aria-label="Bezárás">✕</button>
+   <div class="hptop"><div class="hfoto nagy">${esc(mono(x.n))}</div>
+    <div class="hpfej"><div class="hpnev">${esc(nev(x.n))}</div><div class="hpsub"><img class="fi" alt="" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${FL[i]}.svg"> ${eng?"Színész · GTA VI":"Szinkronszínész · "+esc(lang)}</div><p class="hpleir">${esc(leir)}</p></div></div>
+   <h4>${eng?"Szerepe a GTA VI-ban":"Ismert szinkronszerepei"}</h4><ul>${sz.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+   ${x.s?`<a class="hsrc" href="${encodeURI(decodeURI(x.s))}" target="_blank" rel="noopener">forrás ↗</a>`:""}
+   <p class="hpnote">Nem ajánlás, csak példa. A színészt nem kerestük meg, és nem áll kapcsolatban a kampánnyal.</p>`;
+  pm.classList.add("open");pm.querySelector(".hx").onclick=()=>pm.classList.remove("open");};
+ pm.onclick=e=>{if(e.target===pm)pm.classList.remove("open");};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")pm.classList.remove("open");});
  sel.onchange=()=>{sel.dataset.kezi=1;show();};
+ {const q=new URLSearchParams(location.search).get("hp");if(q!==null)setTimeout(()=>profil(+sel.value,+q),900);}
  const HK={"en": "Angol", "es": "Spanyol (Spanyolország)", "pt": "Brazil portugál", "de": "Német", "fr": "Francia", "it": "Olasz", "pl": "Lengyel", "tr": "Török", "ru": "Orosz", "hu": "Magyar", "zh": "Kínai", "ja": "Japán", "ko": "Koreai", "ar": "Arab", "hi": "Hindi", "id": "Indonéz", "vi": "Vietnámi", "th": "Thai", "fil": "Filippínó", "fa": "Perzsa", "he": "Héber", "nl": "Holland", "sv": "Svéd", "no": "Norvég", "da": "Dán", "fi": "Finn", "cs": "Cseh", "sk": "Szlovák", "sl": "Szlovén", "ro": "Román", "uk": "Ukrán", "hr": "Horvát", "sr": "Szerb", "bg": "Bolgár", "el": "Görög", "lt": "Litván", "lv": "Lett", "et": "Észt"};
  window.hangNyelv=k=>{if(sel.dataset.kezi)return;const pre=HK[k]||"Angol";const i=HANGOK.findIndex(h=>h.l.startsWith(pre));if(i>=0){sel.value=i;show();}};
  hangNyelv(document.documentElement.lang||"hu");}
